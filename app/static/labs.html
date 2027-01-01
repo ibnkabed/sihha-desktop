@@ -1,20 +1,19 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>المختبرات</title>
+<title data-ar="المختبرات">Laboratories</title>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/labs.css">
 <link rel="stylesheet" href="css/app.css">
 </head>
-<body data-page="labs">
+<body data-page="labs" data-scripts="forms.js pages.js">
 <div class="page">
-<header><div class="brand"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v5.5L5.5 17a2.5 2.5 0 0 0 2.2 3.7h8.6a2.5 2.5 0 0 0 2.2-3.7L14 8.5V3M8 15h8"/></svg></span><div><h1>دليل المختبرات والجهات الطبية</h1><p>الجهات التي تراجعها، وروابطها</p></div></div><nav><a href="index.html">الواجهة الرئيسية</a><a href="upcoming.html">الفحوصات القادمة</a></nav></header>
-<main><section class="intro"><div><h2>الجهات المحفوظة</h2><p>روابط مباشرة للحجز أو الاطلاع على الخدمات. فتح الرابط لا يرسل أي بيانات صحية.</p></div><span id="count"></span></section>
-<h2 class="section-title">المختبرات والمراكز</h2><div id="empty" class="empty"></div><section class="grid" id="rows" aria-label="المختبرات والمراكز الطبية"></section></main>
+<header><div class="brand"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v5.5L5.5 17a2.5 2.5 0 0 0 2.2 3.7h8.6a2.5 2.5 0 0 0 2.2-3.7L14 8.5V3M8 15h8"/></svg></span><div><h1 data-ar="دليل المختبرات والجهات الطبية">Laboratories and clinics</h1><p data-ar="الجهات التي تراجعها، وروابطها">The places you go to, and their links</p></div></div><nav><a href="index.html" data-ar="الواجهة الرئيسية">Home</a><a href="upcoming.html" data-ar="الفحوصات القادمة">Coming tests</a></nav></header>
+<main><section class="intro"><div><h2 data-ar="الجهات المحفوظة">Saved places</h2><p data-ar="روابط مباشرة للحجز أو الاطلاع على الخدمات. فتح الرابط لا يرسل أي بيانات صحية.">Direct links to book or to see what they offer. Opening a link sends none of your health data.</p></div><div class="side"><span id="count"></span><button class="add" type="button" data-add="labs" data-ar="+ أضف">+ Add</button></div></section>
+<div id="empty" class="empty"></div><section class="grid" id="rows"></section></main>
 </div>
 <script src="api.js"></script>
-<script src="pages.js"></script>
 </body>
 </html>

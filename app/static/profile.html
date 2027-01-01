@@ -1,21 +1,20 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الملف الصحي</title>
+<title data-ar="الملف الصحي">Profile</title>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/profile.css">
 <link rel="stylesheet" href="css/app.css">
 </head>
-<body data-page="profile">
+<body data-page="profile" data-scripts="forms.js pages.js">
 <div class="shell"><div class="frame">
-<header><div><h1>الملف الصحي والغذائي</h1><p class="subtitle">سياقك المحفوظ وملاحظاتك، من دون تحويلها إلى تشخيص.</p></div><nav class="nav"><a href="index.html">الرئيسية</a><a href="results.html">الفحوصات الماضية</a><a href="upcoming.html">الفحوصات القادمة</a><a href="supplements.html">المكملات</a><a href="protocol.html">البروتوكول</a></nav></header>
-<main><section class="summary"><h2>الصورة المختصرة</h2><div class="metrics" id="metrics"></div></section>
-<div class="content"><section class="section"><h2>المشهد الحالي</h2><div class="grid" id="now"></div></section><section class="section"><h2>الخلفية المحفوظة — سياق وليست تشخيصًا</h2><div class="grid" id="past"></div></section></div>
-<section class="actions"><h2>ما أعمل عليه</h2><div class="action-grid" id="actions"></div></section></main>
+<header><div><h1 data-ar="الملف الصحي والغذائي">Health profile</h1><p class="subtitle" data-ar="سياقك المحفوظ وملاحظاتك، من دون تحويلها إلى تشخيص.">Your background and notes, without turning them into a diagnosis.</p></div><nav class="nav" aria-label="Sections" data-ar-aria-label="أقسام صحة"><a href="index.html" data-ar="الرئيسية">Home</a><a href="results.html" data-ar="الفحوصات الماضية">Past tests</a><a href="upcoming.html" data-ar="الفحوصات القادمة">Coming tests</a><a href="supplements.html" data-ar="المكملات">Supplements</a><a href="protocol.html" data-ar="البروتوكول">Protocol</a></nav></header>
+<main><section class="summary"><div class="section-head"><h2 data-ar="الصورة المختصرة">In short</h2><button class="add" type="button" data-add="metrics" data-ar="+ أضف">+ Add</button></div><div class="metrics" id="metrics"></div></section>
+<div class="content"><section class="section"><div class="section-head"><h2 data-ar="المشهد الحالي">Now</h2><button class="add" type="button" data-add="now" data-ar="+ أضف">+ Add</button></div><div class="grid" id="now"></div></section><section class="section"><div class="section-head"><h2 data-ar="الخلفية المحفوظة — سياق وليست تشخيصًا">Background</h2><button class="add" type="button" data-add="past" data-ar="+ أضف">+ Add</button></div><div class="grid" id="past"></div></section></div>
+<section class="actions"><div class="section-head"><h2 data-ar="ما أعمل عليه">What I am working on</h2><button class="add" type="button" data-add="actions" data-ar="+ أضف">+ Add</button></div><div class="action-grid" id="actions"></div></section></main>
 </div></div>
 <script src="api.js"></script>
-<script src="pages.js"></script>
 </body>
 </html>

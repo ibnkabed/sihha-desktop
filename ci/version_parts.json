@@ -1,0 +1,12 @@
+{
+  "Desktop": {
+    "version": [
+      ["app/sihha/__init__.py", "(?m)^VERSION = \"([^\"]+)\""],
+      ["tools/version_info.txt", "filevers=\\(([^)]+)\\)"],
+      ["tools/version_info.txt", "prodvers=\\(([^)]+)\\)"],
+      ["tools/version_info.txt", "'FileVersion', '([^']+)'"],
+      ["tools/version_info.txt", "'ProductVersion', '([^']+)'"]
+    ],
+    "paths": ["app", "mac", "tools/build_windows.py", "tools/version_info.txt"]
+  }
+}

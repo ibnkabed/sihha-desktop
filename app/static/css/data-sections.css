@@ -5,7 +5,7 @@
 .ds-month small{font-size:11px;color:#8fa39e}
 .ds-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:1100px){.ds-grid{grid-template-columns:1fr}}
-.ds-card{direction:rtl;background:rgba(255,255,255,.035);border:1px solid rgba(207,250,254,.12);border-radius:16px;padding:14px 16px;min-width:0}
+.ds-card{background:rgba(255,255,255,.035);border:1px solid rgba(207,250,254,.12);border-radius:16px;padding:14px 16px;min-width:0}
 .ds-hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .ds-ic{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
 .ds-ic svg{width:22px;height:22px}
@@ -31,7 +31,7 @@
 .ds-sq{border-radius:8px;background:rgba(255,255,255,.05)}
 .ds-sq.sel{border-color:#f1fbf8}
 .ds-lg{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:#9fb3ad;margin-top:6px}
-.ds-lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-left:4px;vertical-align:-1px}
+.ds-lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:4px;vertical-align:-1px}
 .ds-tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
 .ds-tile{background:rgba(255,255,255,.05);border-radius:8px;padding:7px 9px;border:1.5px solid transparent}
 .ds-tile.click{cursor:pointer}

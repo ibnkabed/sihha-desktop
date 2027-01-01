@@ -1,23 +1,22 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>البروتوكول</title>
+<title data-ar="البروتوكول">Protocol</title>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/protocol.css">
 <link rel="stylesheet" href="css/app.css">
 </head>
-<body data-page="protocol">
+<body data-page="protocol" data-scripts="forms.js pages.js">
 <div class="shell"><div class="frame">
-<header><div><h1>البروتوكول</h1><p class="subtitle">خطتك في الغذاء والرياضة والمكملات، وما تتابعه.</p></div><nav class="nav"><a href="index.html">الرئيسية</a><a href="results.html">الفحوصات الماضية</a><a href="upcoming.html">الفحوصات القادمة</a><a href="supplements.html">المكملات</a><a href="profile.html">الملف الصحي</a></nav></header>
-<main><div class="toolbar"><h2>الخطة الحالية</h2><div class="tabs" role="tablist"><button class="tab active" data-tab="food">الغذاء والرياضة</button><button class="tab" data-tab="supp">المكملات</button><button class="tab" data-tab="follow">المتابعة والسلامة</button></div></div>
+<header><div><h1 data-ar="البروتوكول">Protocol</h1><p class="subtitle" data-ar="خطتك في الغذاء والرياضة والمكملات، وما تتابعه.">Your plan for food, exercise and supplements, and what you follow up.</p></div><nav class="nav" aria-label="Sections" data-ar-aria-label="أقسام صحة"><a href="index.html" data-ar="الرئيسية">Home</a><a href="results.html" data-ar="الفحوصات الماضية">Past tests</a><a href="upcoming.html" data-ar="الفحوصات القادمة">Coming tests</a><a href="supplements.html" data-ar="المكملات">Supplements</a><a href="profile.html" data-ar="الملف الصحي">Profile</a></nav></header>
+<main><div class="toolbar"><h2 data-ar="الخطة الحالية">The plan now</h2><div class="side"><div class="tabs" role="tablist"><button class="tab active" data-tab="food" data-ar="الغذاء والرياضة">Food and exercise</button><button class="tab" data-tab="supp" data-ar="المكملات">Supplements</button><button class="tab" data-tab="follow" data-ar="المتابعة والسلامة">Follow-up</button></div><button class="add" type="button" data-add="tab" data-ar="+ أضف">+ Add</button></div></div>
 <section class="panel cards active" id="food"></section>
 <section class="panel" id="supp"><table class="schedule"><tbody id="schedule"></tbody></table></section>
 <section class="panel follow" id="follow"></section></main>
-<footer><span>هذه الخطة تنظيمية وليست تشخيصًا طبيًا.</span></footer>
+<footer><span data-ar="هذه الخطة تنظيمية وليست تشخيصًا طبيًا.">This plan is for keeping order; it is not medical advice.</span></footer>
 </div></div>
 <script src="api.js"></script>
-<script src="pages.js"></script>
 </body>
 </html>

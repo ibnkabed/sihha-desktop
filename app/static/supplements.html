@@ -1,26 +1,25 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>جدول المكملات</title>
+<title data-ar="جدول المكملات">Supplements</title>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/supplements.css">
 <link rel="stylesheet" href="css/app.css">
 </head>
-<body data-page="supplements">
+<body data-page="supplements" data-scripts="forms.js pages.js">
 <main>
-<div class="topbar"><div><h1>جدول المكملات</h1><p class="subtitle">قائمة موحدة تعرض حالة كل مكمل ومجموعته الحالية.</p></div><a class="back" href="index.html">العودة للرئيسية</a></div>
+<div class="topbar"><div><h1 data-ar="جدول المكملات">Supplements</h1><p class="subtitle" data-ar="قائمة موحدة تعرض حالة كل مكمل ومجموعته الحالية.">Every supplement, its group and whether you take it now.</p></div><div class="side"><button class="add" type="button" data-add="supplements" data-ar="+ أضف">+ Add</button><a class="back" href="index.html" data-ar="العودة للرئيسية">Back to home</a></div></div>
 <div class="controls" id="totals"></div>
-<div class="controls" data-by="status"><button class="chip active" data-v="all">الكل</button><button class="chip" data-v="نشط">نشط</button><button class="chip" data-v="مؤقت">مؤقت</button><button class="chip" data-v="متوقف">متوقف</button>
-<select class="group-filter" id="group" aria-label="تصفية حسب المجموعة"></select>
-<select class="sort-filter" id="sort" aria-label="ترتيب المكملات حسب"><option value="original">الترتيب الأصلي</option><option value="name">الاسم: أ–ي / A–Z</option><option value="group">المجموعة</option><option value="orders">عدد مرات الطلب</option></select>
-<button class="sort-direction" id="direction" type="button" aria-label="عكس اتجاه الترتيب" aria-pressed="false">تصاعدي ↑</button>
-<input class="search" id="search" type="search" placeholder="ابحث باسم المكمل..."></div>
-<div id="empty" class="empty" hidden></div>
-<section class="table-wrap supplements-table" aria-label="جدول المكملات"><table><thead><tr><th>المكملات</th><th>المجموعة</th><th>الحالة</th><th>مرات الطلب</th><th>الفوائد الرئيسية</th><th>دواعي الاستخدام</th><th>ملاحظتك السابقة</th><th>قرار عملي مختصر</th></tr></thead><tbody id="rows"></tbody></table></section>
+<div class="controls" data-by="status"><button class="chip active" data-v="all" data-ar="الكل">All</button><button class="chip" data-v="active" data-ar="نشط">Active</button><button class="chip" data-v="course" data-ar="مؤقت">For a time</button><button class="chip" data-v="stopped" data-ar="متوقف">Stopped</button>
+<select class="group-filter" id="group" aria-label="Group" data-ar-aria-label="تصفية حسب المجموعة"></select>
+<select class="sort-filter" id="sort" aria-label="Order" data-ar-aria-label="ترتيب المكملات حسب"><option value="original" data-ar="الترتيب الأصلي">As added</option><option value="name" data-ar="الاسم: أ–ي / A–Z">By name</option><option value="group" data-ar="المجموعة">By group</option><option value="orders" data-ar="عدد مرات الطلب">By times bought</option></select>
+<button class="sort-direction" id="direction" type="button" aria-pressed="false"></button>
+<input class="search" id="search" type="search" placeholder="Search by name" data-ar-placeholder="ابحث باسم المكمل..."></div>
+<div id="empty" class="empty"></div>
+<section class="table-wrap supplements-table" id="table"><table><thead><tr><th data-ar="المكملات">Supplement</th><th data-ar="المجموعة">Group</th><th data-ar="الحالة">State</th><th data-ar="مرات الطلب">Times bought</th><th data-ar="الفوائد الرئيسية">What it does</th><th data-ar="دواعي الاستخدام">Why you take it</th><th data-ar="ملاحظتك السابقة">What you noticed</th><th data-ar="قرار عملي مختصر">Decision</th></tr></thead><tbody id="rows"></tbody></table></section>
 </main>
 <script src="api.js"></script>
-<script src="pages.js"></script>
 </body>
 </html>

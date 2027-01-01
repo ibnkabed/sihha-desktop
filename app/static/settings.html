@@ -1,24 +1,28 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الإعدادات</title>
+<title data-ar="الإعدادات">Settings</title>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/profile.css">
 <link rel="stylesheet" href="css/app.css">
 </head>
-<body data-page="settings">
+<body data-page="settings" data-scripts="forms.js pages.js">
 <div class="shell"><div class="frame">
-<header><div><h1>الإعدادات</h1><p class="subtitle">بياناتك على هذا الجهاز وحده: لا حساب ولا إعلانات ولا تتبع.</p></div><nav class="nav"><a href="index.html">الرئيسية</a></nav></header>
+<header><div><h1 data-ar="الإعدادات">Settings</h1><p class="subtitle" data-ar="بياناتك على هذا الجهاز وحده: لا حساب ولا إعلانات ولا تتبع.">Everything stays on this computer: no account, no ads, no tracking.</p></div><nav class="nav"><a href="index.html" data-ar="الرئيسية">Home</a></nav></header>
 <main><div class="set">
-<div class="set-row"><div><b>النسخ الاحتياطي</b><small>كل ما في التطبيق في ملف واحد تحفظه أو تنقله إلى جهاز آخر</small></div><button class="set-btn" data-do="backup">احفظ نسخة</button><button class="set-btn" data-do="restore">استورد نسخة</button></div>
-<div class="set-row"><div><b>حذف كل البيانات</b><small>يسألك قبل الحذف، ولا يمكن التراجع عنه</small></div><button class="set-btn bad" data-do="wipe">احذف الكل</button></div>
-<div class="set-row"><div><b>💬 الدعم الفني</b><small>اكتب لنا عن خلل أو اقتراح</small></div><button class="set-btn" data-do="support">افتح</button></div>
-<div class="set-row"><div><b>عن التطبيق</b><small>Sihha Desktop · يقرأ ملف Apple Health ويحفظه على جهازك · ليس أداة تشخيص<br><span dir="ltr">Copyright (c) 2026 IbnKabed</span></small></div></div>
+<div class="set-row"><div><b data-ar="اللغة">Language</b><small data-ar="التطبيق كله، فورًا">The whole app, at once</small></div><div class="seg" data-set="lang"><button type="button" data-v="en">English</button><button type="button" data-v="ar">العربية</button></div></div>
+<div class="set-row"><div><b data-ar="المظهر">Look</b><small data-ar="داكن أو فاتح أو مثل الجهاز">Dark, light or as the computer</small></div><div class="seg" data-set="look"><button type="button" data-v="dark" data-ar="داكن">Dark</button><button type="button" data-v="light" data-ar="فاتح">Light</button><button type="button" data-v="sys" data-ar="الجهاز">System</button></div></div>
+<div class="set-row"><div><b data-ar="الأهداف">Goals</b><small data-ar="ما تُقاس عليه الحلقات والرسوم">What the rings and charts are measured against</small></div><div class="goals"><label><span data-ar="خطوة يوميًا">Steps a day</span><input type="number" data-goal="steps" step="500"></label><label><span data-ar="ساعات النوم">Hours of sleep</span><input type="number" data-goal="sleep_hours" step="0.5"></label><label><span data-ar="كم تمارين في الشهر">Workout km a month</span><input type="number" data-goal="monthly_km" step="5"></label></div></div>
+<div class="set-row"><div><b data-ar="ملاحظة مثبتة">Pinned note</b><small data-ar="تظهر أعلى الرئيسية حتى تمسحها">Shown at the top of the home page until you clear it</small></div><input class="set-text" id="pin" type="text" maxlength="300"></div>
+<div class="set-row"><div><b data-ar="يفتح مع تشغيل الجهاز">Open with the computer</b><small data-ar="متوقف حتى تشغّله بنفسك">Off until you turn it on</small></div><div class="seg" data-set="auto"><button type="button" data-v="on" data-ar="نعم">On</button><button type="button" data-v="" data-ar="لا">Off</button></div></div>
+<div class="set-row"><div><b data-ar="النسخ الاحتياطي">Backup</b><small data-ar="كل ما في التطبيق في ملف واحد تحفظه أو تنقله إلى جهاز آخر">Everything in one file, to keep or to move to another computer</small></div><button class="set-btn" type="button" data-do="backup" data-ar="احفظ نسخة">Save a backup</button><button class="set-btn" type="button" data-do="restore" data-ar="استورد نسخة">Bring one back</button><button class="set-btn" type="button" data-do="open_folder" data-ar="افتح المجلد">Open the folder</button></div>
+<div class="set-row"><div><b data-ar="حذف كل البيانات">Delete everything</b><small data-ar="يسألك قبل الحذف، ولا يمكن التراجع عنه">Asks first, and cannot be undone</small></div><button class="set-btn bad" type="button" data-do="wipe" data-ar="احذف الكل">Delete all</button></div>
+<div class="set-row"><div><b data-ar="💬 الدعم الفني">💬 Support</b><small data-ar="اكتب لنا عن خلل أو اقتراح">Tell us about a fault or an idea</small></div><button class="set-btn" type="button" data-do="support" data-ar="افتح">Open</button></div>
+<div class="set-row"><div><b data-ar="عن التطبيق">About</b><small><span dir="ltr">Sihha <span id="version"></span></span> · <span data-ar="يقرأ ملف Apple Health ويحفظه على جهازك · ليس أداة تشخيص">reads Apple Health's file and keeps it on this computer · not a diagnosis</span><br><span dir="ltr">Copyright (c) 2026 IbnKabed</span></small></div></div>
 </div></main>
 </div></div>
 <script src="api.js"></script>
-<script src="pages.js"></script>
 </body>
 </html>

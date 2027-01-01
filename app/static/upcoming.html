@@ -1,26 +1,25 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الفحوصات القادمة</title>
+<title data-ar="الفحوصات القادمة">Coming tests</title>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/upcoming.css">
 <link rel="stylesheet" href="css/app.css">
 </head>
-<body data-page="upcoming">
+<body data-page="upcoming" data-scripts="forms.js pages.js">
 <div class="shell">
-<div class="topbar"><a class="back" href="index.html">العودة للرئيسية</a><nav class="nav" aria-label="أقسام صحة"><a href="results.html">الفحوصات الماضية</a><a href="supplements.html">المكملات</a><a href="protocol.html">البروتوكول</a><a href="profile.html">الملف الصحي</a></nav></div>
-<header><h1>الفحوصات القادمة</h1><p class="subtitle">ما تخطط لإعادته أو إجرائه، مع سببه وتحضيره.</p></header>
-<section class="stats" id="stats" aria-label="ملخص الفحوصات القادمة"></section>
-<div class="legend" aria-label="مفتاح الرموز"><span class="legend-item"><span class="mark lab">L</span> مخبري</span><span class="legend-item"><span class="mark hospital">H</span> مستشفى / تصوير / اختبار متخصص</span></div>
-<section class="toolbar" aria-label="تصفية الفحوصات"><input id="search" class="search" type="search" placeholder="بحث باسم الفحص أو السبب أو الملاحظة">
-<div class="chips" data-by="any"><button class="chip active" data-v="all">الكل</button><button class="chip" data-v="lab">مخبري</button><button class="chip" data-v="hospital">مستشفى / متخصص</button><button class="chip" data-v="أساسي">أساسي</button><button class="chip" data-v="إضافي مهم">إضافي مهم</button></div></section>
+<div class="topbar"><a class="back" href="index.html" data-ar="العودة للرئيسية">Back to home</a><nav class="nav" aria-label="Sections" data-ar-aria-label="أقسام صحة"><a href="results.html" data-ar="الفحوصات الماضية">Past tests</a><a href="supplements.html" data-ar="المكملات">Supplements</a><a href="protocol.html" data-ar="البروتوكول">Protocol</a><a href="profile.html" data-ar="الملف الصحي">Profile</a></nav></div>
+<header class="with-add"><div><h1 data-ar="الفحوصات القادمة">Coming tests</h1><p class="subtitle" data-ar="ما تخطط لإعادته أو إجرائه، مع سببه وتحضيره.">What you plan to repeat or to do, why, and how to prepare.</p></div><button class="add" type="button" data-add="upcoming" data-ar="+ أضف">+ Add</button></header>
+<section class="stats" id="stats"></section>
+<div class="legend"><span class="legend-item"><span class="mark lab">L</span> <span data-ar="مخبري">Laboratory</span></span><span class="legend-item"><span class="mark hospital">H</span> <span data-ar="مستشفى / تصوير / اختبار متخصص">Hospital, imaging or specialist</span></span></div>
+<section class="toolbar"><input id="search" class="search" type="search" placeholder="Search by test, reason or note" data-ar-placeholder="بحث باسم الفحص أو السبب أو الملاحظة">
+<div class="chips" data-by="any"><button class="chip active" data-v="all" data-ar="الكل">All</button><button class="chip" data-v="lab" data-ar="مخبري">Laboratory</button><button class="chip" data-v="hospital" data-ar="مستشفى / متخصص">Hospital</button><button class="chip" data-v="basic" data-ar="أساسي">Essential</button><button class="chip" data-v="extra" data-ar="إضافي مهم">Useful</button></div></section>
 <p id="count" class="subtitle" style="margin-bottom:12px"></p>
 <div id="empty" class="empty"></div>
-<section class="table-card"><div class="table-title"><h2>جدول الفحوصات المطلوبة</h2></div><div class="table-wrap"><table><thead><tr><th>الأولوية</th><th>النوع</th><th>الفحص</th><th>English</th><th>العينة / التحضير</th><th>سبب الإدراج</th><th>ملاحظة عملية</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="table-card" id="table"><div class="table-title"><h2 data-ar="جدول الفحوصات المطلوبة">Tests to do</h2></div><div class="table-wrap"><table><thead><tr><th data-ar="الأولوية">Priority</th><th data-ar="النوع">Where</th><th data-ar="الفحص">Test</th><th data-ar="الاسم الآخر">Other name</th><th data-ar="العينة / التحضير">Sample and preparation</th><th data-ar="سبب الإدراج">Why</th><th data-ar="ملاحظة عملية">Note</th></tr></thead><tbody id="rows"></tbody></table></div></section>
 </div>
 <script src="api.js"></script>
-<script src="pages.js"></script>
 </body>
 </html>
