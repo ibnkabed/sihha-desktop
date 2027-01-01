@@ -129,9 +129,25 @@ if MAC:
     assert running and running.terminate()
 else:
     import ctypes
-    handle = ctypes.windll.user32.FindWindowW(None, "Sihha")
-    assert handle, "no window called Sihha"
-    assert ctypes.windll.user32.IsZoomed(handle), "the window does not fill the screen"
+    from ctypes import wintypes
+    user, found = ctypes.windll.user32, []
+
+    @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+    def each(handle, _):
+        title, kind, box = ctypes.create_unicode_buffer(200), ctypes.create_unicode_buffer(200), wintypes.RECT()
+        user.GetWindowTextW(handle, title, 200)
+        if title.value == "Sihha":
+            user.GetClassNameW(handle, kind, 200)
+            user.GetWindowRect(handle, ctypes.byref(box))
+            found.append({"handle": handle, "class": kind.value, "visible": bool(user.IsWindowVisible(handle)), "zoomed": bool(user.IsZoomed(handle)),
+                          "box": (box.left, box.top, box.right, box.bottom)})
+        return True
+    user.EnumWindows(each, 0)
+    print("windows", found, "saved", json.loads((data / "settings.json").read_text(encoding="utf-8")).get("window"))
+    shown = [w for w in found if w["visible"]]
+    assert len(shown) == 1, found
+    assert shown[0]["zoomed"], "the window does not fill the screen"
+    handle = shown[0]["handle"]
     ctypes.windll.user32.PostMessageW(handle, 0x10, 0, 0)          # WM_CLOSE
 assert app.wait(30) == 0
 assert len(json.loads((data / "book.json").read_text(encoding="utf-8"))["results"]) == 13

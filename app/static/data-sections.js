@@ -174,7 +174,7 @@
 
   // ------------------------------------------------------------ 1. workouts
   const pace = p => (p ? Math.floor(p) + ':' + String(R((p % 1) * 60)).padStart(2, '0') : '—');
-  const KIND = { walk: [T('Walk', 'مشي'), C.blue, '#0C2A4A', T('slower than 9:30', 'أبطأ من 9:30')], jog: [T('Jog', 'هرولة'), '#97C459', '#173404', T('7:00 to 9:30', '7:00 إلى 9:30')], run: [T('Run', 'جري'), '#F2C94C', '#412402', T('faster than 7:00', 'أسرع من 7:00')], other: [T('Other', 'أخرى'), C.purple, '#fff', T('not on foot', 'ليس مشيًا ولا جريًا')] };
+  const KIND = { walk: [T('Walk', 'مشي'), C.blue, '#0C2A4A', T('slower than 9:30', 'أبطأ من 9:30')], jog: [T('Jog', 'هرولة'), C.light, '#173404', T('7:00 to 9:30', '7:00 إلى 9:30')], run: [T('Run', 'جري'), C.yellow, '#412402', T('faster than 7:00', 'أسرع من 7:00')], other: [T('Other', 'أخرى'), C.purple, '#fff', T('not on foot', 'ليس مشيًا ولا جريًا')] };
   const KINDS = ['walk', 'jog', 'run', 'other'];
   const WALK_KMH = 60 / 9.5, RUN_KMH = 60 / 7, NEUTRAL = '#d9d6cc';
   const speedKind = v => (v < WALK_KMH ? 'walk' : v < RUN_KMH ? 'jog' : 'run');
@@ -294,7 +294,7 @@
       }
       if (tile === 'km') { let run = 0; const cum = sp.map(v => (run += (v || 0) * step / 60)), hi = Math.ceil((w.km || run) + 1); return { title: T('Distance through the workout (km)', 'المسافة خلال التمرين (كم)') + more, svg: axes(0, hi, F) + line(cum.map((v, i) => ({ x: (i + .5) / n, v, tip: R(i * step) + T(' min: ', ' د: ') + F(v, 2) + T(' km', ' كم') })), 0, hi, NEUTRAL) + minutes() }; }
       if (!w.hrs.some(x => x)) return { title: T('Heart rate through the workout', 'النبض خلال التمرين'), empty: T('The file has no heart rate for this workout', 'لا سلسلة نبض في هذا التمرين') };
-      const ZN = [[60, 130, C.yellow, T('easy under 130', 'هادئ أقل من 130')], [130, 150, '#97C459', T('aerobic 130-149', 'هوائي 130-149')], [150, 170, C.green, T('hard 150-169', 'قوي 150-169')], [170, 200, '#E24B4A', T('top 170+', 'أقصى 170+')]];
+      const ZN = [[60, 130, C.yellow, T('easy under 130', 'هادئ أقل من 130')], [130, 150, C.light, T('aerobic 130-149', 'هوائي 130-149')], [150, 170, C.green, T('hard 150-169', 'قوي 150-169')], [170, 200, '#E24B4A', T('top 170+', 'أقصى 170+')]];
       const zone = v => ZN.findIndex(z => v < z[1]) < 0 ? 3 : ZN.findIndex(z => v < z[1]);
       let s = ZN.map(z => `<rect x="${X0}" y="${sy(z[1], 60, 200)}" width="${X1 - X0}" height="${sy(z[0], 60, 200) - sy(z[1], 60, 200)}" fill="${z[2]}" opacity=".1"/>`).join('') + axes(60, 200, v => R(v));
       if (tile === 'hr') return { title: T('Heart rate through the workout over the effort zones', 'النبض خلال التمرين، والخلفية مناطق الجهد') + more, svg: s + line(perMin(w.hrs, () => C.red, v => v + T(' bpm', ' نبضة')).map(p => p && { ...p, c: null }), 60, 200, C.red) + minutes() };
@@ -473,7 +473,7 @@
         else g += line(h.q.map((v, i) => (!v ? null : { x: (i + .5) / 96, v, c: hrCol(v), dim: st[Math.floor(i / 4)] !== 'i', tip: clock(i * 15) + ' · ' + v + T(' bpm', ' نبضة') + (st[Math.floor(i / 4)] === 'i' ? T(' · sitting', ' · جالس') : '') })), lo, hi, C.grey);
         if (tile === 'max' && rb.length) g += mark(h.q.map((v, i) => (st && st[Math.floor(i / 4)] === 'i' ? v : 0)), Math.max(...rb), lo, hi, C.red, T('highest sitting ', 'أعلى جالسًا ') + Math.max(...rb));
         if (tile === 'min' && rb.length) g += mark(h.q.map((v, i) => (st && st[Math.floor(i / 4)] === 'i' ? v : 0)), Math.min(...rb), lo, hi, C.blue, T('lowest sitting ', 'أدنى جالسًا ') + Math.min(...rb));
-        if (tile === 'rest' && h.rest) g += hline(h.rest, lo, hi, '#97C459', T('Resting ', 'الراحة ') + h.rest);
+        if (tile === 'rest' && h.rest) g += hline(h.rest, lo, hi, C.light, T('Resting ', 'الراحة ') + h.rest);
         if (tile === 'al') h.alerts.forEach(([t, v]) => { const x = X0 + (X1 - X0) * (toMin(t) + 7) / 1440; g += `<circle cx="${x}" cy="${sy(v, lo, hi)}" r="6" fill="${C.red}"><title>${t}: ${v}</title></circle>`; });
         return { title: T(`Your heart on ${dayName(day)}, every quarter of an hour`, `نبضك في ${dayName(day)} · كل ربع ساعة`) + (st ? T('; clear while sitting, faint while walking or asleep', '، والواضح أوقات جلوسك والباهت مشي أو نوم') + (rb.length ? T(' · sitting average ', ' · متوسط جلوسك ') + R(mean(rb)) : '') : '') + (tile === 'al' ? T(` · ${h.alerts.length} alerts`, ` · ${h.alerts.length} تنبيه`) : ''), svg: g + hours() };
       }
@@ -551,7 +551,7 @@
       const lo = 6, hi = 26, n = list.length, xOf = k => (n > 1 ? k / (n - 1) : .5); let g = axes(lo, hi, v => R(v), 5);
       const of = key => list.map((d, k) => { const b = get('breath', d); return b && b[key] != null ? { x: xOf(k), v: b[key], tip: d + ': ' + b.bmin + '-' + b.bmax + T(' /min', ' نفس/د') } : null; });
       const main = tile === 'bmin' ? 'bmin' : 'bmax', other = main === 'bmin' ? 'bmax' : 'bmin';
-      g += `<g opacity=".35">${line(of(other), lo, hi, '#85B7EB', { dots: true, area: false })}</g>` + line(of(main), lo, hi, C.blue, { dots: true });
+      g += `<g opacity=".35">${line(of(other), lo, hi, C.nap, { dots: true, area: false })}</g>` + line(of(main), lo, hi, C.blue, { dots: true });
       list.forEach((d, k) => {
         const x = X0 + (X1 - X0) * xOf(k), b = get('breath', d);
         if (sel === d && b && b[main] != null) g += `<circle cx="${x}" cy="${sy(b[main], lo, hi)}" r="7" fill="none" stroke="${C.text}" stroke-width="1.5"/>`;
