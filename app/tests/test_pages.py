@@ -161,3 +161,19 @@ def test_a_dropped_file_shows_what_came_of_it(page, api, sample, lang, tmp_path)
     api.read(str(sample / "export.zip"))
     page.evaluate("window.Sihha.watch()")
     page.wait_for_selector(".week-tile svg")
+
+
+@pytest.mark.parametrize("name", PAGES)
+def test_the_light_look_turns_every_part_over_by_itself(page, api, name):
+    api._store.keep(look="light")
+    page.go(name)
+    assert page.evaluate("getComputedStyle(document.documentElement).filter") == "none"      # WebKit would leave it out
+    assert page.evaluate("[...document.body.children].filter(e => e.tagName !== 'SCRIPT').every(e => getComputedStyle(e).filter.startsWith('invert(1)'))")
+
+
+def test_a_narrow_window_names_the_supplement_columns_in_english(page, api, sample):
+    api.restore_from(str(sample / "book-en.json"))
+    page.set_viewport_size({"width": 420, "height": 760})
+    page.go("supplements")
+    names = page.evaluate("[...document.querySelector('.supplements-table tbody tr').cells].map(c => getComputedStyle(c, '::before').content)")
+    assert len(names) == 8 and all(re.search("[A-Za-z]", n) and not ARABIC.search(n) for n in names), names
