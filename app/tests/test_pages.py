@@ -163,12 +163,37 @@ def test_a_dropped_file_shows_what_came_of_it(page, api, sample, lang, tmp_path)
     page.wait_for_selector(".week-tile svg")
 
 
+LUMA = """e => { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = e; c.fillRect(0, 0, 1, 1); const d = c.getImageData(0, 0, 1, 1).data; return .3 * d[0] + .59 * d[1] + .11 * d[2]; }"""
+
+
 @pytest.mark.parametrize("name", PAGES)
-def test_the_light_look_turns_every_part_over_by_itself(page, api, name):
+def test_the_light_look_is_dark_words_on_light_with_no_filter(page, api, sample, name):
+    """WebKit leaves a filter on the page out of what it draws, so every colour is written for the light look itself."""
+    api.restore_from(str(sample / "book-en.json"))
+    api.read(str(sample / "export.zip"))
     api._store.keep(look="light")
     page.go(name)
-    assert page.evaluate("getComputedStyle(document.documentElement).filter") == "none"      # WebKit would leave it out
-    assert page.evaluate("[...document.body.children].filter(e => e.tagName !== 'SCRIPT').every(e => getComputedStyle(e).filter.startsWith('invert(1)'))")
+    if name == "index":
+        page.click("#open-health")
+        page.wait_for_selector(".ds-card")
+    assert page.evaluate("[...document.querySelectorAll('html, body, body *')].filter(e => getComputedStyle(e).filter !== 'none').length") == 0
+    words = page.evaluate("""luma => { const L = eval(luma), out = []; document.querySelectorAll('body *').forEach(e => {
+        if (!e.getClientRects().length || e.closest('.ds-ic, .health-title-icon, button, .pill, .add') || ![...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())) return;
+        const s = getComputedStyle(e), c = e.closest('svg') ? s.fill : s.color; if (L(c) > 175) out.push(e.textContent.trim().slice(0, 40) + ' ' + c); }); return out; }""", LUMA)
+    assert words == []
+
+
+def test_the_light_styles_are_up_to_date():
+    import make_light
+    assert all(path.read_text(encoding="utf-8") == text for path, text in make_light.files().items())
+
+
+def test_colours_turn_the_same_in_styles_and_scripts(page, api):
+    import make_light
+    api._store.keep(look="light")
+    page.go("index")
+    for colour in ("#639922", "#F2C94C", "#05110f", "#E24B4A", "#fff"):
+        assert page.evaluate("c => window.Sihha.tone(c)", colour) == make_light.light(colour)
 
 
 def test_a_narrow_window_names_the_supplement_columns_in_english(page, api, sample):

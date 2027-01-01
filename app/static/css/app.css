@@ -20,12 +20,6 @@ body::after{display:none}
 html{color-scheme:dark}
 /* hidden until the language is in place */
 html:not(.ready) body{visibility:hidden}
-/* the light look is the dark one turned over, with its colours kept */
-html.light{background:#f3f8f7;color-scheme:light}
-html.light body{background:radial-gradient(circle at 18% 10%,rgba(0,150,160,.1),transparent 32%),#f3f8f7}
-/* each part by itself, never the whole page: WebKit leaves a filter on <html> out, and one on <body> would move what is fixed to the window */
-html.light body::before,html.light body>*{filter:invert(1) hue-rotate(180deg);color-scheme:dark}
-html.light img{filter:invert(1) hue-rotate(180deg)}
 
 .with-add{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .side{display:flex;align-items:center;gap:10px}
@@ -56,7 +50,6 @@ dialog.form h2{font-size:17px;margin-bottom:12px}
 @media(max-width:700px){.form-grid{grid-template-columns:1fr}.set-row{flex-wrap:wrap}.set-row>div:first-child{flex-basis:100%}.goals{flex-wrap:wrap}.set-row>.set-text{width:100%}}
 .set-row>.seg{flex:none}
 .focus-grid{padding-inline:16px}
-html.light .ds-ic{filter:invert(1) hue-rotate(180deg)}
 .supplements-table th:first-child{text-align:start}
 .page>main>.grid{grid-template-rows:none;grid-auto-rows:minmax(88px,150px);align-content:start}
 .week-empty{grid-column:1/-1;grid-row:1/-1;place-self:center;text-align:center}
@@ -66,3 +59,4 @@ select{-webkit-appearance:none;appearance:none;background-image:url("data:image/
 @media(min-width:721px){th{overflow-wrap:normal!important}.supplements-table :is(th,td):nth-child(4){width:84px;padding-inline:6px}}
 @media(max-width:720px){[lang=en] .supplements-table td:nth-child(1)::before{content:"Supplement"}[lang=en] .supplements-table td:nth-child(2)::before{content:"Group"}[lang=en] .supplements-table td:nth-child(3)::before{content:"State"}[lang=en] .supplements-table td:nth-child(4)::before{content:"Times bought"}[lang=en] .supplements-table td:nth-child(5)::before{content:"What it does"}[lang=en] .supplements-table td:nth-child(6)::before{content:"Why you take it"}[lang=en] .supplements-table td:nth-child(7)::before{content:"What you noticed"}[lang=en] .supplements-table td:nth-child(8)::before{content:"Decision"}[lang=en] .supplements-table td{direction:ltr!important}}
 html.light dialog.form::backdrop{background:rgba(16,44,39,.42)}
+html.light .card .icon.letter{background:#fff;color:#0b7f8f}

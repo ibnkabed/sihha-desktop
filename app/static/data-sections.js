@@ -160,7 +160,7 @@
     if (st.hr && cfg.heart && ch.svg) { const ov = heartOverlay(cfg.heart.series(st.tile, st.day) || []); if (ov) { ch.svg += ov; ch.title += T(' · the pink line is your heart (its numbers on the right ♥)', ' · والخط الوردي نبضك (أرقامه على اليمين ♥)'); } }
     const heartBtn = cfg.heart ? `<button type="button" class="ds-hbtn${st.hr ? ' on' : ''}" data-hr="1" aria-pressed="${!!st.hr}" title="${st.hr ? T('Hide', 'إخفاء') : T('Show', 'إظهار')}: ${esc(cfg.heart.name)}">♥ ${T('Heart', 'النبض')}</button>` : '';
     return `<section class="ds-card" data-id="${id}">
-      <div class="ds-hd"><div class="ds-ic" style="background:${cfg.iconBg};color:${cfg.iconFg}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[cfg.icon]}</svg></div>
+      <div class="ds-hd"><div class="ds-ic" data-keep style="background:${cfg.iconBg};color:${cfg.iconFg}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[cfg.icon]}</svg></div>
         <div style="flex:1;min-width:0"><div class="ds-namerow"><p class="ds-name">${esc(cfg.title)} <small>· ${esc(c.name)}</small></p>${heartBtn}</div><p class="ds-big">${hd.big} <span class="ds-u">${hd.unit}</span></p>${hd.bar || ''}${hd.line ? `<p class="ds-t1" style="margin-top:3px">${hd.line}</p>` : ''}</div></div>
       <div class="ds-body"><div><div class="ds-cal">${cal}</div>${cfg.legend ? `<div class="ds-lg">${cfg.legend}</div>` : ''}${st.hr && cfg.heart ? `<div class="ds-lg"><b>${T('Disc', 'القرص')}: ${esc(cfg.heart.name)}</b>${hLegend(cfg.heart.kind)}</div>` : ''}</div>
         <div><p class="ds-t1">${st.day ? esc(dayName(st.day)) : T('Month average', 'متوسط الشهر')}</p><div class="ds-tiles">${tiles}</div>
@@ -585,10 +585,10 @@
   function render() {
     if (!host || !D) return;
     const months = D.months || [D.month], i = months.indexOf(D.month);
-    host.innerHTML = `<div class="ds-month"><button type="button" data-go="${i - 1}" ${i <= 0 ? 'disabled' : ''} aria-label="${T('Previous month', 'الشهر السابق')}">${T('‹', '›')}</button>
+    host.innerHTML = window.Sihha.tone(`<div class="ds-month"><button type="button" data-go="${i - 1}" ${i <= 0 ? 'disabled' : ''} aria-label="${T('Previous month', 'الشهر السابق')}">${T('‹', '›')}</button>
       <div style="text-align:center"><b>${esc(ctx().name)}</b><br><small>${T('from Apple Health\'s file', 'من ملف Apple Health')}</small></div>
       <button type="button" data-go="${i + 1}" ${i >= months.length - 1 ? 'disabled' : ''} aria-label="${T('Next month', 'الشهر التالي')}">${T('›', '‹')}</button></div>
-      <div class="ds-grid">${SECTIONS.filter(([id]) => !D.sections || D.sections.includes(id)).map(([id, cfg]) => card(id, cfg)).join('')}</div>`;
+      <div class="ds-grid">${SECTIONS.filter(([id]) => !D.sections || D.sections.includes(id)).map(([id, cfg]) => card(id, cfg)).join('')}</div>`);
   }
   function onClick(event) {
     const go = event.target.closest('[data-go]');

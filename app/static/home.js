@@ -1,17 +1,17 @@
 /* The home page: the numbers at the top, the quick look, the week, and the Apple Health file. */
 (() => {
   'use strict';
-  const { esc, call, date, T, AR, now, say } = window.Sihha;
+  const { esc, call, date, T, AR, now, say, tone } = window.Sihha;
   const $ = id => document.getElementById(id);
-  const light = document.documentElement.classList.contains('light');
+  const light = document.documentElement.classList.contains('light');      // gold and blue come out of the light look too pale
   const G = '#639922', Y = light ? '#8f6000' : '#F2C94C', R = '#E24B4A', NONE = '#5f726d', BLUE = light ? '#4a82bd' : '#85B7EB';
 
   const weekRing = (label, value, unit, fraction, color, note) => {
       const L = 2 * Math.PI * 15, f = Number.isFinite(fraction) && fraction > 0 ? Math.min(1, fraction) : 0;
       const shown = value == null ? '—' : value;
       return `<article class="week-tile" title="${esc(label + ': ' + shown + ' ' + unit + ' · ' + note)}">
-          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="3"/>${f ? `<circle cx="18" cy="18" r="15" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${f * L} ${L}" transform="rotate(-90 18 18)"/>` : ''}
-          <text x="18" y="18.5" text-anchor="middle" font-size="7.6" font-weight="800" fill="#f1fbf8">${esc(shown)}</text><text x="18" y="25" text-anchor="middle" font-size="3.7" fill="#9fb3ad">${esc(unit)}</text></svg>
+          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="${tone('rgba(255,255,255,.08)')}" stroke-width="3"/>${f ? `<circle cx="18" cy="18" r="15" fill="none" stroke="${tone(color)}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${f * L} ${L}" transform="rotate(-90 18 18)"/>` : ''}
+          <text x="18" y="18.5" text-anchor="middle" font-size="7.6" font-weight="800" fill="${tone('#f1fbf8')}">${esc(shown)}</text><text x="18" y="25" text-anchor="middle" font-size="3.7" fill="${tone('#9fb3ad')}">${esc(unit)}</text></svg>
           <strong>${esc(label)}</strong><small>${esc(note)}</small></article>`;
   };
   const N = v => Math.round(v).toLocaleString('en');
@@ -61,11 +61,11 @@
     Object.entries({ results: b.results.length, upcoming: b.upcoming.length, supplements: b.supplements.length, active, abnormal: odd.length }).forEach(([k, v]) => { $('stat-' + k).textContent = v; });
     $('pin').hidden = !b.pin; $('pin-text').textContent = b.pin || '';
     $('quick-list').innerHTML = [
-      quickRow('labs', '#85B7EB', T('Tests', 'الفحوصات'), latest.length ? T(`${latest.length} past, ${odd.length} outside normal`, `${latest.length} سابقة، منها ${odd.length} خارج الطبيعي`) + (worst ? ` · ${worst.name} ${worst.value} ${worst.unit}` : '') : T('none added yet', 'لم تضف فحوصات بعد'), latest[0] ? T('last ', 'آخرها ') + date(latest[0].date) : ''),
-      quickRow('next', '#5DCAA5', T('Coming tests', 'الفحوصات القادمة'), next ? T(`${b.upcoming.length} planned, first ${next.name}`, `${b.upcoming.length} مخططة، أولها ${next.name}`) : T('none planned', 'لا فحوصات مخططة'), next?.group),
-      quickRow('pills', '#AFA9EC', T('Supplements', 'المكملات'), b.supplements.length ? T(`${active} active of ${b.supplements.length}`, `${active} نشطة من ${b.supplements.length}`) : T('none added yet', 'لم تضف مكملات بعد'), ''),
-      quickRow('plan', '#97C459', T('Protocol', 'البروتوكول'), plan ? plan.decision || plan.title : T('your plan is not written yet', 'لم تكتب خطتك بعد'), plan?.badge),
-      quickRow('watch', '#9FE1CB', T('Readings', 'بيانات الساعة'), s.last ? T(`up to ${date(s.last)}`, `مسجلة حتى ${date(s.last)}`) : T('add Apple Health\'s file to see them', 'أضف ملف Apple Health لتظهر'), 'Apple Health')
+      quickRow('labs', tone('#85B7EB'), T('Tests', 'الفحوصات'), latest.length ? T(`${latest.length} past, ${odd.length} outside normal`, `${latest.length} سابقة، منها ${odd.length} خارج الطبيعي`) + (worst ? ` · ${worst.name} ${worst.value} ${worst.unit}` : '') : T('none added yet', 'لم تضف فحوصات بعد'), latest[0] ? T('last ', 'آخرها ') + date(latest[0].date) : ''),
+      quickRow('next', tone('#5DCAA5'), T('Coming tests', 'الفحوصات القادمة'), next ? T(`${b.upcoming.length} planned, first ${next.name}`, `${b.upcoming.length} مخططة، أولها ${next.name}`) : T('none planned', 'لا فحوصات مخططة'), next?.group),
+      quickRow('pills', tone('#AFA9EC'), T('Supplements', 'المكملات'), b.supplements.length ? T(`${active} active of ${b.supplements.length}`, `${active} نشطة من ${b.supplements.length}`) : T('none added yet', 'لم تضف مكملات بعد'), ''),
+      quickRow('plan', tone('#97C459'), T('Protocol', 'البروتوكول'), plan ? plan.decision || plan.title : T('your plan is not written yet', 'لم تكتب خطتك بعد'), plan?.badge),
+      quickRow('watch', tone('#9FE1CB'), T('Readings', 'بيانات الساعة'), s.last ? T(`up to ${date(s.last)}`, `مسجلة حتى ${date(s.last)}`) : T('add Apple Health\'s file to see them', 'أضف ملف Apple Health لتظهر'), 'Apple Health')
     ].join('');
     $('project-footer').textContent = s.added ? T('Readings added on ', 'أضيفت القراءات في ') + date(s.added) : T('Everything you add stays on this computer', 'كل ما تضيفه يبقى على هذا الجهاز');
   }
