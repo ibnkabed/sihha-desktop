@@ -1,0 +1,18 @@
+/* What the public app adds to the look. */
+.quick-pin[hidden]{display:none}
+.quick-list{grid-template-rows:repeat(5,minmax(0,1fr))}
+.file-drop{align-self:stretch;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px dashed rgba(165,243,252,.32);border-radius:9px;background:rgba(3,14,12,.55);color:#eafffb;font-family:inherit;cursor:pointer;padding:6px 10px}
+.file-drop:hover,.file-drop.over{border-color:#22d3ee;background:rgba(34,211,238,.1)}
+.file-drop b{font-size:13px}.file-drop span{font-size:10.5px;color:#9fb3ad}
+.report-builder .report-buttons{grid-template-columns:1fr}
+body>footer{z-index:1}
+body::after{display:none}
+.metric .metric-icon{display:grid!important;margin:0}
+.supplements-table th:nth-child(2){width:140px}.supplements-table th:nth-child(3){width:110px}
+.empty:empty{display:none}
+.card .icon.letter{display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;color:#22d3ee}
+.set{display:grid;gap:10px;padding:16px}
+.set-row{display:flex;align-items:center;gap:10px;padding:14px 16px;border:1px solid rgba(207,250,254,.14);border-radius:13px;background:rgba(255,255,255,.04)}
+.set-row>div{flex:1}.set-row b{display:block;font-size:15px}.set-row small{color:#9fb3ad;font-size:12.5px;line-height:1.8}
+.set-btn{border:1px solid rgba(34,211,238,.4);border-radius:10px;background:rgba(34,211,238,.1);color:#d8fbff;font:700 13px Cairo,sans-serif;padding:8px 15px;cursor:pointer}
+.set-btn.bad{border-color:rgba(226,75,74,.5);background:rgba(226,75,74,.12);color:#ffc9c8}

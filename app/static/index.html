@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صحة</title>
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/data-sections.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+    <header>
+        <div class="brand-lockup">
+            <div class="badge" aria-hidden="true"><img src="img/logo.png" alt=""></div>
+            <div><h1>صــحــة</h1><p>لوحة متابعة صحية شخصية</p></div>
+        </div>
+    </header>
+
+    <main>
+        <section class="stats-strip" aria-label="ملخص">
+            <div class="stat-box"><b id="stat-results">—</b><span>الفحوصات السابقة</span></div>
+            <div class="stat-box"><b id="stat-upcoming">—</b><span>الفحوصات القادمة</span></div>
+            <div class="stat-box"><b id="stat-supplements">—</b><span>مكمّلات</span></div>
+            <div class="stat-box"><b id="stat-active">—</b><span>مكمّل نشط</span></div>
+            <div class="stat-box warn"><b id="stat-abnormal">—</b><span>قيم خارج الطبيعي</span></div>
+        </section>
+        <section class="project-banner" aria-label="أقسام صحة">
+            <a class="project-link" href="results.html">
+                <span class="project-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19V5"></path><path d="M4 19h16"></path><path d="m8 15 3-3 3 2 5-7"></path><path d="M18 7h1v1"></path>
+                    </svg>
+                </span>
+                <span class="project-text">الفحوصات الماضية</span>
+            </a>
+            <a class="project-link" href="upcoming.html">
+                <span class="project-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 3h6"></path><path d="M10 3v6l-5 8a3 3 0 0 0 2.6 4.5h8.8A3 3 0 0 0 19 17l-5-8V3"></path>
+                    </svg>
+                </span>
+                <span class="project-text">الفحوصات القادمة</span>
+            </a>
+            <a class="project-link" href="protocol.html">
+                <span class="project-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 11h6"></path><path d="M9 15h6"></path><path d="M9 7h3"></path><path d="M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"></path>
+                    </svg>
+                </span>
+                <span class="project-text">البروتوكول</span>
+            </a>
+            <a class="project-link" href="supplements.html">
+                <span class="project-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 2v6"></path><path d="M7 8h8"></path><path d="M8 8v8a4 4 0 0 0 8 0V8"></path>
+                    </svg>
+                </span>
+                <span class="project-text">جدول المكملات</span>
+            </a>
+            <a class="project-link" href="profile.html">
+                <span class="project-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"></path>
+                    </svg>
+                </span>
+                <span class="project-text">الملف الطبي</span>
+            </a>
+            <a class="project-link" href="labs.html">
+                <span class="project-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 3h6"></path><path d="M10 3v5.5L5.5 17a2.5 2.5 0 0 0 2.2 3.7h8.6a2.5 2.5 0 0 0 2.2-3.7L14 8.5V3"></path><path d="M8 15h8"></path>
+                    </svg>
+                </span>
+                <span class="project-text">المختبرات</span>
+            </a>
+            <button class="project-link" id="open-settings" type="button">
+                <span class="project-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 7h10"></path><path d="M18 7h2"></path><circle cx="16" cy="7" r="2"></circle><path d="M4 17h2"></path><path d="M10 17h10"></path><circle cx="8" cy="17" r="2"></circle>
+                    </svg>
+                </span>
+                <span class="project-text">الإعدادات</span>
+            </button>
+            <button class="project-link health-open" id="open-health" type="button">
+                <span class="project-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 12h4l2-6 4 12 2-6h6"></path><path d="M4 20h16"></path>
+                    </svg>
+                </span>
+                <span class="project-text">البيانات</span>
+            </button>
+        </section>
+
+        <section class="overview-grid" aria-label="ملخص المتابعة الصحية">
+            <div class="priority-column">
+                <article class="overview-card quick-card" aria-label="نظرة سريعة على الأقسام">
+                    <h2>نظرة سريعة <small>أحدث ما في الأقسام</small></h2>
+                    <aside class="supplement-trial-alert quick-pin" id="pin" hidden><span class="trial-badge">ملاحظة مثبتة</span><span id="pin-text"></span></aside>
+                    <div class="quick-list" id="quick-list"></div>
+                </article>
+                <section class="report-builder" aria-label="ملف Apple Health">
+                    <div class="report-intro">
+                        <h2>ملف Apple Health</h2>
+                        <p data-file="state">—</p>
+                    </div>
+                    <button class="file-drop" type="button" data-file="pick"><b>اسحب الملف المضغوط إلى هنا</b><span>من الآيفون: تطبيق «صحة»، ثم صورتك، ثم «تصدير جميع البيانات الصحية»</span></button>
+                    <div class="report-action"><div class="report-buttons"><button class="print-button" type="button" data-file="pick">اختر الملف</button></div></div>
+                </section>
+            </div>
+            <article class="overview-card week-card" aria-label="بيانات الأسبوع">
+                <h2>بيانات الأسبوع <small id="week-range">الأحد إلى السبت الماضيين</small></h2>
+                <div class="week-grid" id="week-grid"></div>
+                <p class="week-usual" id="week-usual" title="وسيط الأسبوع الماضي مقابل وسيط 28 يومًا قبله من بياناتك. ملاحظة، لا تشخيص ولا سبب."></p>
+            </article>
+        </section>
+    </main>
+
+    <div class="health-modal" id="health-modal" aria-hidden="true">
+        <section class="health-dialog" role="dialog" aria-modal="true" aria-labelledby="health-title">
+            <div class="health-head">
+                <div class="health-title">
+                    <span class="health-title-icon" aria-hidden="true">♥</span>
+                    <div><h2 id="health-title">البيانات</h2><p>من الملف الذي تصدّره من Apple Health، ويبقى على جهازك</p></div>
+                </div>
+                <button class="health-close" id="close-health" type="button" aria-label="إغلاق">×</button>
+            </div>
+            <section class="source-strip" aria-label="ملف Apple Health">
+                <span class="source-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10"></path><path d="M7 9l5 5 5-5"></path><path d="M5 15v3a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-3"></path></svg></span>
+                <div class="source-age"><span>آخر ملف</span><b data-file="age">—</b><small data-file="last">—</small></div>
+                <p class="source-state" data-file="state">—</p>
+                <button class="intake-button" type="button" data-file="pick">اختر الملف</button>
+            </section>
+            <div id="data-sections"><div class="ds-empty">يحمّل البيانات…</div></div>
+        </section>
+    </div>
+
+    <footer id="project-footer">آخر تحديث —</footer>
+    <script src="api.js"></script>
+    <script src="data-sections.js"></script>
+    <script src="home.js"></script>
+</body>
+</html>

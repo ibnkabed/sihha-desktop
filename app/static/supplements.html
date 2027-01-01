@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جدول المكملات</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/supplements.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="supplements">
+<main>
+<div class="topbar"><div><h1>جدول المكملات</h1><p class="subtitle">قائمة موحدة تعرض حالة كل مكمل ومجموعته الحالية.</p></div><a class="back" href="index.html">العودة للرئيسية</a></div>
+<div class="controls" id="totals"></div>
+<div class="controls" data-by="status"><button class="chip active" data-v="all">الكل</button><button class="chip" data-v="نشط">نشط</button><button class="chip" data-v="مؤقت">مؤقت</button><button class="chip" data-v="متوقف">متوقف</button>
+<select class="group-filter" id="group" aria-label="تصفية حسب المجموعة"></select>
+<select class="sort-filter" id="sort" aria-label="ترتيب المكملات حسب"><option value="original">الترتيب الأصلي</option><option value="name">الاسم: أ–ي / A–Z</option><option value="group">المجموعة</option><option value="orders">عدد مرات الطلب</option></select>
+<button class="sort-direction" id="direction" type="button" aria-label="عكس اتجاه الترتيب" aria-pressed="false">تصاعدي ↑</button>
+<input class="search" id="search" type="search" placeholder="ابحث باسم المكمل..."></div>
+<div id="empty" class="empty" hidden></div>
+<section class="table-wrap supplements-table" aria-label="جدول المكملات"><table><thead><tr><th>المكملات</th><th>المجموعة</th><th>الحالة</th><th>مرات الطلب</th><th>الفوائد الرئيسية</th><th>دواعي الاستخدام</th><th>ملاحظتك السابقة</th><th>قرار عملي مختصر</th></tr></thead><tbody id="rows"></tbody></table></section>
+</main>
+<script src="api.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>

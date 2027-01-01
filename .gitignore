@@ -1,0 +1,13 @@
+__pycache__/
+.pytest_cache/
+.venv/
+build/
+dist/
+/cloud-artifacts/
+/exports/
+/screens/
+.wrangler/
+.DS_Store
+# kept on the maker's computer only
+/design/
+.guardian-*

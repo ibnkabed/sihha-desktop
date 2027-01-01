@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الفحوصات الماضية</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/results.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="results">
+<div class="shell">
+<div class="topbar"><a class="back" href="index.html">العودة للرئيسية</a><nav class="nav" aria-label="أقسام صحة"><a href="upcoming.html">الفحوصات القادمة</a><a href="supplements.html">المكملات</a><a href="protocol.html">البروتوكول</a><a href="profile.html">الملف الصحي</a></nav></div>
+<header><h1>نتائج الفحوصات الماضية</h1><p class="subtitle">عرض موحّد لنتائجك، مع إبراز القيم الخارجة عن الطبيعي وتصفية مباشرة حسب التاريخ أو الحالة أو التصنيف.</p></header>
+<section class="stats" id="stats" aria-label="ملخص النتائج"></section>
+<section class="table-card" id="odd"><div class="table-title"><h2>القيم خارج الطبيعي</h2><small id="odd-date"></small></div><div class="focus-grid" id="focus"></div></section>
+<section class="toolbar" aria-label="تصفية النتائج"><input id="search" class="search" type="search" placeholder="بحث باسم التحليل أو التصنيف أو القيمة">
+<div class="chips" data-by="status"><button class="chip active" data-v="all">كل النتائج</button><button class="chip" data-v="مرتفع">مرتفع</button><button class="chip" data-v="منخفض">منخفض</button><button class="chip" data-v="طبيعي">طبيعي</button></div></section>
+<div class="toolbar" style="grid-template-columns:auto 1fr"><select id="category" class="select" aria-label="التصنيف"></select><div class="chips" data-by="date" id="dates"></div></div>
+<p id="count" class="subtitle" style="margin-bottom:12px"></p>
+<div id="empty" class="empty"></div>
+<section class="table-card"><div class="table-title"><h2>جدول النتائج</h2></div><div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>التصنيف</th><th>التحليل</th><th>النتيجة</th><th>المرجع</th><th>الحالة</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</div>
+<script src="api.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>
