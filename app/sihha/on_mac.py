@@ -2,10 +2,12 @@
 from __future__ import annotations
 
 import fcntl
+import json
 import logging
 import plistlib
 import subprocess
 import sys
+import threading
 from pathlib import Path
 
 GUI = None                     # WebKit, the only one there
@@ -32,7 +34,30 @@ class OneCopy:
         pass
 
 
+ANSWER = 10        # seconds the page has to answer; its work goes on after them, only the waiting ends
+
+
 def prepare() -> bool:
+    """pywebview waits for the page's answer without an end, and a page left in the middle may never give one."""
+    from PyObjCTools import AppHelper
+    from webview.platforms.cocoa import BrowserView
+
+    def evaluate_js(self, script, parse_json):
+        came, answer = threading.Event(), [None]
+
+        def take(result, _error):
+            answer[0] = result
+            if parse_json and result:
+                try:
+                    answer[0] = json.loads(result)
+                except ValueError:
+                    pass
+            came.set()
+        AppHelper.callAfter(lambda: self.webview.evaluateJavaScript_completionHandler_(script, take))
+        if not came.wait(ANSWER):
+            log.warning("no answer from the page: %s", " ".join(script.split())[:200])
+        return answer[0]
+    BrowserView.evaluate_js = evaluate_js
     return True
 
 

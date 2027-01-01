@@ -29,6 +29,7 @@ def run(window, folder: str) -> None:
     try:
         until(window, READY)
         faulthandler.cancel_dump_traceback_later()
+        faulthandler.dump_traceback_later(140, file=stacks)     # and where a check that never ends does
         for step in steps:
             if step.get("open"):
                 window.window.evaluate_js(f"window.Sihha.ready = false, location.href = '{step['open']}.html', 1")
@@ -45,6 +46,7 @@ def run(window, folder: str) -> None:
                         break
                     time.sleep(.25)
             results.append(answer)
+            (where / "done.txt").write_text(f"{len(results)} of {len(steps)}", encoding="utf-8")
     except Exception as error:  # noqa: BLE001
         results.append({"error": f"{error.__class__.__name__}: {error}"})
     (where / "results.json").write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")

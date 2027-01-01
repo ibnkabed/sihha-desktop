@@ -6,6 +6,7 @@ SIHHA_DATA is another data folder, for trials: nothing is then read or written i
 from __future__ import annotations
 
 import logging
+import os
 import sys
 from logging.handlers import RotatingFileHandler
 
@@ -41,4 +42,6 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+    code = main(sys.argv)
+    logging.shutdown()
+    os._exit(code)          # a thread still waiting for the closed page would keep the app running, and the next start out

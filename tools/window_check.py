@@ -49,6 +49,11 @@ def use(data: Path, steps: list, during=None) -> list:
         if during:
             during(app)
         code = app.wait(150)
+    except subprocess.TimeoutExpired:
+        for name in ("done.txt", "results.json", "stacks.txt"):
+            print(name, (talk / name).read_text(encoding="utf-8")[:6000] if (talk / name).exists() else "missing")
+        print("log", (data / "sihha.log").read_text(encoding="utf-8") if (data / "sihha.log").exists() else "none", flush=True)
+        raise
     finally:
         app.poll() is None and app.kill()
     answers = json.loads((talk / "results.json").read_text(encoding="utf-8"))
