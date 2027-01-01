@@ -202,3 +202,18 @@ def test_a_narrow_window_names_the_supplement_columns_in_english(page, api, samp
     page.go("supplements")
     names = page.evaluate("[...document.querySelector('.supplements-table tbody tr').cells].map(c => getComputedStyle(c, '::before').content)")
     assert len(names) == 8 and all(re.search("[A-Za-z]", n) and not ARABIC.search(n) for n in names), names
+
+
+@pytest.mark.parametrize("width", [420, 640, 800])
+def test_a_narrow_home_page_keeps_its_boxes_apart(page, api, sample, width):
+    api.restore_from(str(sample / "book-en.json"))
+    api.read(str(sample / "export.zip"))
+    page.set_viewport_size({"width": width, "height": 760})
+    page.go("index")
+    clash = page.evaluate("""() => { const all = s => [...document.querySelectorAll(s)], bad = [];
+        for (const set of [all('.report-builder > *'), all('.quick-card, .week-card, .report-builder'), all('.project-link')])
+            set.forEach((a, i) => set.slice(i + 1).forEach(b => { const p = a.getBoundingClientRect(), q = b.getBoundingClientRect();
+                if (Math.min(p.right, q.right) - Math.max(p.left, q.left) > 1 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > 1) bad.push(a.className + ' / ' + b.className); }));
+        all('.week-grid b, .file-drop b').forEach(e => { if (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline') bad.push(e.textContent); });
+        return bad; }""")
+    assert clash == []

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sihha: your Apple Health readings on a big screen</title>
+<meta name="description" content="A free health record for Windows and Mac. It opens the file Apple Health exports and keeps your tests, supplements and plan beside it, on your computer alone. سجل صحي مجاني على Windows وMac يفتح ملف Apple Health، ويحفظ معه فحوصاتك ومكملاتك وخطتك على جهازك وحده.">
+<meta name="theme-color" content="#fdf0ed">
+<link rel="canonical" href="https://sihha-desktop.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sihha-desktop.pages.dev/">
+<meta property="og:title" content="Sihha: your Apple Health readings on a big screen">
+<meta property="og:description" content="Free, for Windows and Mac, in English and Arabic. No account and no cloud.">
+<meta property="og:image" content="https://sihha-desktop.pages.dev/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<style>
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(fonts/plex-400.woff) format('woff')}
+@font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(fonts/plex-600.woff) format('woff')}
+@font-face{font-family:Plex;font-weight:700;font-display:swap;src:url(fonts/plex-700.woff) format('woff')}
+:root { --paper: #fdf0ed; --fine: #f9ddd7; --line: #f1bdb3; --ink: #2c1115; --soft: #6f4a4d; --red: #bd1129; --white: #fff; --side: max(5vw, 20px); color-scheme: light; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; font: 400 18px/1.65 Plex, "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--white); overflow-x: clip; }
+html[lang=ar] .en, html[lang=en] .ar { display: none !important; }
+h1, h2, h3, p, ol, ul, figure { margin: 0; text-wrap: pretty; }
+h1, h2, h3 { font-weight: 700; text-wrap: balance; }
+h1 { font-size: clamp(38px, 5vw, 70px); line-height: 1.08; letter-spacing: -.025em; max-width: 14em; }
+h2 { font-size: clamp(29px, 3.3vw, 46px); line-height: 1.16; letter-spacing: -.018em; max-width: 18em; }
+h3 { font-size: 21px; line-height: 1.4; }
+html[lang=ar] h1 { line-height: 1.35; letter-spacing: 0; } html[lang=ar] h2 { line-height: 1.45; letter-spacing: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 6px; }
+.in { max-width: 1240px; margin: 0 auto; }
+.band { padding: clamp(60px, 7.5vw, 112px) var(--side); }
+.lead { font-size: 19.5px; color: var(--soft); max-width: 35em; margin-top: 16px; }
+.tiny { font-size: 15.5px; color: var(--soft); }
+
+/* The top is a strip of heart paper: its two rules of pink squares, and a trace that beats at the pace of the hour chosen. */
+.strip { background-color: var(--paper); background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px), linear-gradient(var(--fine) 1px, transparent 1px), linear-gradient(90deg, var(--fine) 1px, transparent 1px); background-size: 50px 50px, 50px 50px, 10px 10px, 10px 10px; }
+.top { padding: 20px var(--side) 0; background: linear-gradient(var(--paper) 72%, transparent); }
+nav { display: flex; align-items: center; gap: 12px; }
+nav img { width: 44px; height: 44px; object-fit: contain; } nav b { flex: 1; font-size: 22px; }
+nav a, nav button { font: 600 15.5px/1.4 Plex, sans-serif; color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 8px; min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; cursor: pointer; white-space: nowrap; }
+nav a:hover, nav button:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+nav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hero { padding: clamp(34px, 4.6vw, 64px) 0 26px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 12px; }
+.btn { display: inline-flex; align-items: center; min-height: 56px; padding: 8px 26px; border-radius: 8px; font-weight: 700; text-decoration: none; background: var(--red); color: #fff; }
+.btn:hover { background: #8f0a1d; }
+.btn.line { background: #fff; color: var(--red); box-shadow: inset 0 0 0 2px var(--red); } .btn.line:hover { background: var(--red); color: #fff; }
+.trace { display: block; width: 100%; height: clamp(150px, 19vw, 240px); direction: ltr; }
+.day { padding: 0 var(--side) clamp(34px, 4vw, 54px); }
+.day .in { background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 18px clamp(18px, 2.6vw, 32px) 20px; display: grid; grid-template-columns: auto 1fr; gap: 6px clamp(24px, 4vw, 56px); align-items: center; }
+.bpm { display: flex; align-items: baseline; gap: 10px; min-width: 190px; } .bpm output { font-size: 64px; font-weight: 700; line-height: 1; color: var(--red); font-variant-numeric: tabular-nums; } .bpm span { color: var(--soft); }
+.say { font-weight: 600; min-height: 1.65em; }
+.day input { width: 100%; height: 30px; margin: 0; accent-color: var(--red); cursor: pointer; direction: ltr; }
+.hours { display: flex; justify-content: space-between; direction: ltr; font-size: 14px; color: var(--soft); }
+
+.shot { border-radius: 12px; overflow: hidden; box-shadow: 0 34px 70px -36px #2c1115b3, 0 0 0 1px #2c111526; margin-top: 40px; } .shot img { width: 100%; }
+.bar { direction: ltr; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; background: #1b1f20; color: #e9eeec; font-size: 13.5px; } .bar img { width: 18px; height: 18px; object-fit: contain; } .bar i { margin-inline-start: auto; width: 74px; height: 10px; background: linear-gradient(currentColor, currentColor) 0 5px / 10px 1.5px no-repeat, linear-gradient(45deg, #0000 46%, currentColor 46% 54%, #0000 54%) 100% 0 / 10px 10px no-repeat, linear-gradient(-45deg, #0000 46%, currentColor 46% 54%, #0000 54%) 100% 0 / 10px 10px no-repeat; }
+.pale .bar { background: #eef3f2; color: #1d2a26; }
+.file { background: var(--red); color: #fff; } .file .lead, .file .tiny { color: #ffd9d6; }
+.file ol { list-style: none; counter-reset: n; padding: 0; margin: 44px 0 34px; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 56px); }
+.file li { counter-increment: n; border-top: 2px solid #ffffff80; padding-top: 18px; } .file li::before { content: counter(n); font-size: 44px; font-weight: 700; line-height: 1; display: block; margin-bottom: 12px; }
+.file li p { color: #ffd9d6; margin-top: 4px; }
+.card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 6vw, 90px); align-items: center; margin-top: clamp(44px, 6vw, 84px); } .card:nth-of-type(even) > div { order: 2; }
+.card img { width: 100%; filter: drop-shadow(0 26px 34px #2c111547); } .card p { color: var(--soft); margin-top: 10px; }
+.tests { background: var(--paper); }
+.range { list-style: none; margin: 40px 0 0; padding: 0; } .range li { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 3fr) 150px; gap: 14px 30px; align-items: center; padding: 20px 0; border-top: 1.5px solid var(--line); }
+.range b { display: block; } .range small { color: var(--soft); font-size: 15px; } .range .r { direction: ltr; position: relative; height: 12px; border-radius: 6px; background: #f6d3cc; } .range .r i { position: absolute; top: 0; bottom: 0; border-radius: 6px; background: #4f8a3a; } .range .r u { position: absolute; top: -7px; width: 6px; height: 26px; margin-left: -3px; border-radius: 3px; background: var(--ink); box-shadow: 0 0 0 3px var(--paper); }
+.range strong { text-align: end; } .range .bad { color: var(--red); } .range .ok { color: #3c6e2b; }
+.home { background: var(--ink); color: #fff; } .home .in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 90px); align-items: start; } .home .lead, .home li span { color: #e2c5c4; }
+.home ul { padding: 0; list-style: none; } .home li { padding: 17px 0; border-bottom: 1.5px solid #ffffff2b; } .home li:first-child { padding-top: 4px; } .home li:last-child { border: 0; } .home li b { display: block; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); margin-top: 38px; } .get ol { margin: 14px 0 0; padding-inline-start: 22px; color: var(--soft); } .get li { padding: 4px 0; } .get .btn { margin-top: 18px; }
+footer { background: var(--paper); padding: 34px var(--side) 46px; color: var(--soft); font-size: 15.5px; } footer p + p { margin-top: 6px; }
+@media (max-width: 960px) { .home .in, .card { grid-template-columns: 1fr; } .card:nth-of-type(even) > div { order: 0; } .file ol { grid-template-columns: 1fr; } }
+@media (max-width: 680px) { nav a.git { display: none; } nav a.help span { display: none; } nav a.help { padding: 0 13px; } .two { grid-template-columns: 1fr; } .day .in { grid-template-columns: 1fr; } .range li { grid-template-columns: 1fr auto; } .range .r { grid-column: 1 / -1; grid-row: 2; } .shot.wide { overflow-x: auto; } .shot.wide .win { width: 860px; } .cta .btn { flex: 1 1 100%; justify-content: center; } }
+</style>
+<script>
+(function () {
+  var asked = new URLSearchParams(location.search).get("lang"), kept = null;
+  try { kept = localStorage.getItem("lang"); } catch (e) {}
+  var lang = asked === "ar" || asked === "en" ? asked : kept === "ar" ? "ar" : "en";          // English until the visitor presses «العربية»
+  window.say = function (to, keep) { document.documentElement.lang = to; document.documentElement.dir = to === "ar" ? "rtl" : "ltr"; if (keep) try { localStorage.setItem("lang", to); } catch (e) {} if (window.tell) tell(); };
+  say(lang);
+})();
+</script>
+</head>
+<body>
+<header class="strip">
+  <div class="top"><div class="in">
+    <nav>
+      <img src="img/icon.png" alt="" width="44" height="44"><b><span class="en">Sihha</span><span class="ar">صحة</span></b>
+      <a class="git" href="https://github.com/ibnkabed/sihha-desktop">GitHub</a>
+      <a class="help en" href="https://ibnkabed-support.pages.dev/?app=sihha-desktop&amp;lang=en" target="_blank" rel="noopener" aria-label="Support"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12z"/><path d="M9 10h8M9 14h5"/></svg><span>Support</span></a>
+      <a class="help ar" href="https://ibnkabed-support.pages.dev/?app=sihha-desktop&amp;lang=ar" target="_blank" rel="noopener" aria-label="الدعم الفني"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12z"/><path d="M9 10h8M9 14h5"/></svg><span>الدعم الفني</span></a>
+      <button class="en" type="button" onclick="say('ar', 1)" lang="ar">العربية</button><button class="ar" type="button" onclick="say('en', 1)" lang="en">English</button>
+    </nav>
+    <div class="hero">
+      <h1><span class="en">Years of your watch's readings, on a big screen</span><span class="ar">سنوات من قراءات ساعتك على شاشة كبيرة</span></h1>
+      <p class="lead en">Sihha opens the file Apple Health exports, and keeps your test results, supplements and plan beside it. Everything stays on your computer.</p>
+      <p class="lead ar">يفتح «صحة» الملف الذي يصدّره Apple Health، ويحفظ معه فحوصاتك ومكملاتك وخطتك. ويبقى كل شيء على جهازك.</p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/ibnkabed/sihha-desktop/releases/latest/download/Sihha-Desktop.exe"><span class="en">Download for Windows</span><span class="ar">تنزيل لنظام Windows</span></a>
+        <a class="btn line" href="https://github.com/ibnkabed/sihha-desktop/releases/latest/download/Sihha-Desktop-Mac.dmg"><span class="en">Download for Mac</span><span class="ar">تنزيل لنظام Mac</span></a>
+      </div>
+      <p class="tiny en">Free and open source. Windows 10 or 11, or a Mac with Apple silicon.</p>
+      <p class="tiny ar">مجاني ومفتوح المصدر. يعمل على Windows 10 أو 11، وعلى أجهزة Mac بمعالجات Apple.</p>
+    </div>
+  </div></div>
+  <canvas class="trace" aria-hidden="true"></canvas>
+  <div class="day"><div class="in" role="group" aria-labelledby="try">
+    <p class="bpm"><output id="bpm"></output><span><span class="en">beats a minute</span><span class="ar">نبضة في الدقيقة</span></span></p>
+    <p class="say" id="told" aria-live="polite"></p>
+    <p class="tiny" id="try"><span class="en">An example day: move the hour.</span><span class="ar">يوم للمثال: حرّك الساعة.</span></p>
+    <div><input type="range" id="hour" min="0" max="23" value="3" aria-labelledby="try"><p class="hours" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></p></div>
+  </div></div>
+</header>
+
+<section class="band"><div class="in">
+  <h2><span class="en">Your week and your record in one window</span><span class="ar">أسبوعك وسجلك في نافذة واحدة</span></h2>
+  <p class="lead en">Eight rings measure the week against your own goals. Beside them: your latest tests, what is coming, what you take, and the plan you follow.</p>
+  <p class="lead ar">ثماني حلقات تقيس أسبوعك على أهدافك أنت. وبجانبها آخر فحوصاتك، والقادم منها، وما تتناوله، والخطة التي تمشي عليها.</p>
+  <div class="shot wide"><div class="win"><div class="bar" aria-hidden="true"><img src="img/icon.png" alt="">Sihha<i></i></div><img class="en" src="img/window-en.webp" width="2048" height="1280" alt="Sihha's home page with sample figures: the week's rings, the latest of each section, and the place to drop Apple Health's file"><img class="ar" src="img/window-ar.webp" width="2048" height="1280" alt="رئيسية صحة بأرقام للمثال: حلقات الأسبوع، وأحدث ما في كل قسم، ومكان إفلات ملف Apple Health"></div></div>
+</div></section>
+
+<section class="band file"><div class="in">
+  <h2><span class="en">One file from your iPhone is all it needs</span><span class="ar">ملف واحد من iPhone يكفيه</span></h2>
+  <ol>
+    <li><h3><span class="en">Export</span><span class="ar">صدّر</span></h3><p class="en">On the iPhone open Health, press your picture, then Export All Health Data.</p><p class="ar">على iPhone افتح «صحة»، واضغط صورتك، ثم «تصدير جميع البيانات الصحية».</p></li>
+    <li><h3><span class="en">Move it</span><span class="ar">انقله</span></h3><p class="en">Send the zip to your computer: AirDrop, iCloud Drive, a cable, any way you like.</p><p class="ar">انقل الملف المضغوط إلى جهازك بأي طريقة: AirDrop أو iCloud Drive أو السلك.</p></li>
+    <li><h3><span class="en">Open it in Sihha</span><span class="ar">افتحه في «صحة»</span></h3><p class="en">Press Choose the file. Years of readings are in within seconds.</p><p class="ar">اضغط «اختر الملف»، فتظهر سنوات من القراءات خلال ثوانٍ.</p></li>
+  </ol>
+  <p class="tiny en">There is no automatic sync. Export again whenever you want the newer days, and they are added to the rest. Any watch counts, as long as its readings reach Apple Health.</p>
+  <p class="tiny ar">لا توجد مزامنة تلقائية. صدّر الملف مرة أخرى متى أردت الأيام الأحدث، فتُضاف إلى ما سبق. وأي ساعة تصلح ما دامت قراءاتها تصل إلى Apple Health.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2><span class="en">Press a day and see what happened in it</span><span class="ar">اضغط يومًا وشاهد ما جرى فيه</span></h2>
+  <article class="card"><div><h3><span class="en">Last night, minute by minute</span><span class="ar">ليلتك دقيقة بدقيقة</span></h3><p class="en">Deep, light and REM sleep and the times you woke, for any night in the file, and the month's average when no day is pressed.</p><p class="ar">النوم العميق والخفيف وREM ومرات استيقاظك، لأي ليلة في الملف. وإن لم تضغط يومًا رأيت متوسط الشهر.</p></div><img class="en" src="img/sleep-en.webp" alt="The sleep card on one night of the sample" loading="lazy"><img class="ar" src="img/sleep-ar.webp" alt="بطاقة النوم في ليلة للمثال" loading="lazy"></article>
+  <article class="card"><div><h3><span class="en">Your heart when you are really at rest</span><span class="ar">قلبك حين ترتاح فعلًا</span></h3><p class="en">Sihha sets aside the hours you were walking or asleep, so a busy day does not pass for a fast heart.</p><p class="ar">يستبعد «صحة» ساعات المشي والنوم، فلا يظهر يومك المزدحم كأنه تسارع في القلب.</p></div><img class="en" src="img/heart-en.webp" alt="The heart card on one day of the sample" loading="lazy"><img class="ar" src="img/heart-ar.webp" alt="بطاقة القلب في يوم للمثال" loading="lazy"></article>
+  <article class="card"><div><h3><span class="en">Walked, jogged or ran</span><span class="ar">مشيت أم هرولت أم جريت</span></h3><p class="en">Each workout takes the colour of its pace, and the month adds up toward your goal. When the phone and the watch both counted the same walk, it counts once.</p><p class="ar">يأخذ كل تمرين لون سرعته، ويتجمع الشهر نحو هدفك. وإن عدّ الجوال والساعة المشي نفسه حُسب مرة واحدة.</p></div><img class="en" src="img/workouts-en.webp" alt="The workouts card on one run of the sample" loading="lazy"><img class="ar" src="img/workouts-ar.webp" alt="بطاقة التمارين في جرية للمثال" loading="lazy"></article>
+  <p class="tiny en" style="margin-top:46px">Steps, oxygen, breathing and wrist temperature have cards too. A card shows only what your watch measured.</p>
+  <p class="tiny ar" style="margin-top:46px">وللخطوات والأكسجين والتنفس وحرارة المعصم بطاقات أيضًا. والبطاقة لا تعرض إلا ما قاسته ساعتك.</p>
+</div></section>
+
+<section class="band tests"><div class="in">
+  <h2><span class="en">Test results, each against its own range</span><span class="ar">نتائج فحوصاتك، كل نتيجة ومداها</span></h2>
+  <p class="lead en">Type the number and the range printed on the report. What is outside it comes to the top of the page.</p>
+  <p class="lead ar">اكتب الرقم والمدى المطبوع في التقرير، وما خرج عنه يظهر أعلى الصفحة.</p>
+  <ul class="range">
+    <li><div><b><span class="en">Vitamin D</span><span class="ar">فيتامين د</span></b><small dir="ltr">24 ng/mL · 30-100</small></div><div class="r"><i style="left:25%;right:16.7%"></i><u style="left:20%"></u></div><strong class="bad"><span class="en">Low</span><span class="ar">منخفض</span></strong></li>
+    <li><div><b><span class="en">LDL cholesterol</span><span class="ar">الكوليسترول الضار</span></b><small dir="ltr">138 mg/dL · &lt;130</small></div><div class="r"><i style="left:0;right:35%"></i><u style="left:69%"></u></div><strong class="bad"><span class="en">High</span><span class="ar">مرتفع</span></strong></li>
+    <li><div><b><span class="en">Haemoglobin</span><span class="ar">الهيموغلوبين</span></b><small dir="ltr">15.1 g/dL · 13-17</small></div><div class="r"><i style="left:30%;right:30%"></i><u style="left:51%"></u></div><strong class="ok"><span class="en">Normal</span><span class="ar">طبيعي</span></strong></li>
+  </ul>
+  <p class="tiny en" style="margin-top:26px">Coming tests, supplements, your food and exercise plan, your profile and your laboratories each have a page. Sihha shows what was recorded; it does not diagnose, and it does not replace your doctor.</p>
+  <p class="tiny ar" style="margin-top:26px">وللفحوصات القادمة والمكملات وخطة الغذاء والرياضة والملف الصحي والمختبرات صفحة لكل منها. يعرض «صحة» ما سُجّل، ولا يشخّص ولا يغني عن طبيبك.</p>
+</div></section>
+
+<section class="band home"><div class="in">
+  <div><h2><span class="en">Your health is nobody else's business</span><span class="ar">صحتك شأنك وحدك</span></h2>
+  <p class="lead en">No account, no cloud, no tracking and no AI. Your readings are never sent anywhere.</p><p class="lead ar">لا حساب ولا سحابة ولا تتبّع ولا ذكاء اصطناعي. ولا تُرسل قراءاتك إلى أي مكان.</p></div>
+  <ul>
+    <li><b><span class="en">One folder</span><span class="ar">مجلد واحد</span></b><span class="en">Settings opens it, and deletes everything in it if you ask.</span><span class="ar">تفتحه الإعدادات، وتحذف كل ما فيه إن طلبت.</span></li>
+    <li><b><span class="en">A backup in one file</span><span class="ar">نسخة احتياطية في ملف واحد</span></b><span class="en">Save it anywhere, and bring it back on another computer.</span><span class="ar">احفظها أينما تريد، واستعدها على كمبيوتر آخر.</span></li>
+    <li><b><span class="en">English or Arabic, dark or light</span><span class="ar">بالعربية أو الإنجليزية، داكن أو فاتح</span></b><span class="en">The whole window changes with one press.</span><span class="ar">تتغير النافذة كلها بضغطة.</span></li>
+  </ul>
+  <div class="shot pale" style="grid-column:1/-1;margin-top:0"><div class="bar" aria-hidden="true"><img src="img/icon.png" alt="">Sihha<i></i></div><img class="en" src="img/light-en.webp" width="2048" height="1280" alt="The light look" loading="lazy"><img class="ar" src="img/light-ar.webp" width="2048" height="1280" alt="المظهر الفاتح" loading="lazy"></div>
+</div></section>
+
+<section class="band get" id="get"><div class="in">
+  <h2><span class="en">Get Sihha</span><span class="ar">نزّل «صحة»</span></h2>
+  <div class="two">
+    <div><h3>Windows</h3>
+      <ol class="en"><li>Open the file after it downloads. There is nothing to install.</li><li>If SmartScreen shows a message, choose More info, then Run anyway.</li></ol>
+      <ol class="ar"><li>افتح الملف بعد تنزيله، ولا يحتاج إلى تثبيت.</li><li>إن ظهرت رسالة SmartScreen فاضغط «مزيد من المعلومات» ثم «تشغيل على أي حال».</li></ol>
+      <a class="btn" href="https://github.com/ibnkabed/sihha-desktop/releases/latest/download/Sihha-Desktop.exe"><span class="en">Download for Windows</span><span class="ar">تنزيل لنظام Windows</span></a></div>
+    <div><h3>Mac</h3>
+      <ol class="en"><li>Open it, drag Sihha to Applications, then open Sihha.</li><li>The first time, go to System Settings › Privacy &amp; Security and press Open Anyway.</li></ol>
+      <ol class="ar"><li>افتحه واسحب Sihha إلى «التطبيقات»، ثم افتح Sihha.</li><li>في المرة الأولى افتح إعدادات النظام ‹ الخصوصية والأمن، واضغط «فتح على أي حال».</li></ol>
+      <a class="btn" href="https://github.com/ibnkabed/sihha-desktop/releases/latest/download/Sihha-Desktop-Mac.dmg"><span class="en">Download for Mac</span><span class="ar">تنزيل لنظام Mac</span></a></div>
+  </div>
+  <p class="tiny en" style="margin-top:32px">These messages appear because the app carries no paid signing certificate. Its source is open for anyone to read. On a phone, there is <a href="https://downloadal.pages.dev">Sihha for iPhone and Android</a>; the two do not sync.</p>
+  <p class="tiny ar" style="margin-top:32px">تظهر هذه الرسائل لأن التطبيق بلا شهادة توقيع مدفوعة، ومصدره مفتوح لمن أراد قراءته. وللجوال <a href="https://downloadal.pages.dev">«صحة» على iPhone وAndroid</a>، ولا توجد مزامنة بينهما.</p>
+</div></section>
+
+<footer><div class="in">
+  <p><a href="https://github.com/ibnkabed/sihha-desktop"><span class="en">Source on GitHub</span><span class="ar">المصدر على GitHub</span></a> · <a class="en" href="https://ibnkabed-support.pages.dev/?app=sihha-desktop&amp;lang=en" target="_blank" rel="noopener">Support</a><a class="ar" href="https://ibnkabed-support.pages.dev/?app=sihha-desktop&amp;lang=ar" target="_blank" rel="noopener">الدعم الفني</a> · <a href="https://ibnkabed.github.io"><span class="en">More apps</span><span class="ar">تطبيقات أخرى</span></a></p>
+  <p><span class="en">Free software under the <a href="https://github.com/ibnkabed/sihha-desktop/blob/main/LICENSE">MIT license</a>. All figures on this page are made up. Apple Health, iPhone and Mac are trademarks of Apple Inc., which did not make or endorse Sihha.</span><span class="ar">برنامج حر <a href="https://github.com/ibnkabed/sihha-desktop/blob/main/LICENSE">برخصة <bdi>MIT</bdi></a>. كل الأرقام في الصفحة للمثال. وApple Health وiPhone وMac علامات لشركة Apple، ولا علاقة لها بالتطبيق.</span></p>
+  <p><bdi dir="ltr">Copyright (c) 2026 IbnKabed</bdi></p>
+</div></footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, hour = $("hour");
+  var beats = [54, 53, 52, 51, 52, 53, 55, 64, 72, 70, 68, 71, 76, 74, 69, 70, 75, 149, 98, 78, 74, 70, 66, 58];
+  var steps = [0, 0, 0, 0, 0, 0, 0, 310, 840, 420, 260, 510, 930, 620, 180, 240, 760, 7350, 690, 540, 380, 220, 90, 0];
+  window.tell = function () {
+    var h = +hour.value, ar = document.documentElement.lang === "ar", s = steps[h].toLocaleString("en-US"), h12 = h % 12 || 12;
+    var when = ar ? h12 + (h < 12 ? " صباحًا" : " مساءً") : h12 + (h < 12 ? " AM" : " PM");
+    $("bpm").textContent = beats[h];
+    $("told").textContent = when + (ar ? "، " : ", ") + (h < 7 || h === 23 ? (ar ? "نائم." : "asleep.") : h === 17 ? (ar ? "جري، " + s + " خطوة في هذه الساعة." : "running, " + s + " steps this hour.") : steps[h] < 300 ? (ar ? "جالس، " + s + " خطوة." : "sitting, " + s + " steps.") : (ar ? "تتحرك، " + s + " خطوة." : "moving, " + s + " steps."));
+    hour.setAttribute("aria-valuetext", $("told").textContent + " " + beats[h]);
+  };
+  hour.addEventListener("input", function () { tell(); if (still) draw(); });
+  tell();
+  /* One beat of a healthy heart: the small wave, the spike, the wave after it. */
+  var bump = function (x, at, wide, high) { var d = (x - at) / wide; return high * Math.exp(-d * d); };
+  var beat = function (p) { return bump(p, .18, .035, .11) - bump(p, .275, .011, .13) + bump(p, .3, .013, 1) - bump(p, .33, .013, .26) + bump(p, .53, .06, .24); };
+  var canvas = document.querySelector(".trace"), pen = canvas.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ys = [], phase = 0, pace = 52, last = 0, seen = true, STEP = 2, SPEED = 150;          // pixels a point, pixels a second
+  function grow(n) { for (var i = 0; i < n; i++) { pace += (beats[+hour.value] - pace) * .02; phase = (phase + STEP / SPEED * pace / 60) % 1; ys.push(beat(phase)); } var most = Math.ceil(canvas.clientWidth / STEP) + 2; if (ys.length > most) ys.splice(0, ys.length - most); }
+  function paint() {
+    var w = canvas.clientWidth, h = canvas.clientHeight, r = Math.min(devicePixelRatio || 1, 2);
+    if (canvas.width !== Math.round(w * r) || canvas.height !== Math.round(h * r)) { canvas.width = Math.round(w * r); canvas.height = Math.round(h * r); }
+    pen.setTransform(r, 0, 0, r, 0, 0); pen.clearRect(0, 0, w, h); pen.strokeStyle = "#bd1129"; pen.lineWidth = 3; pen.lineJoin = "round"; pen.beginPath();
+    var x0 = w - ys.length * STEP; ys.forEach(function (y, i) { pen.lineTo(x0 + i * STEP, h * .74 - y * h * .62); }); pen.stroke();
+  }
+  function draw() { pace = beats[+hour.value]; grow(Math.ceil(canvas.clientWidth / STEP) + 2); paint(); }
+  function run(now) { var n = Math.floor(Math.min(now - last, 100) / 1000 * SPEED / STEP); if (n > 0) { last = now; if (seen) { grow(n); paint(); } } requestAnimationFrame(run); }
+  draw(); addEventListener("resize", draw);
+  if (!still) { new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(canvas); requestAnimationFrame(run); }
+})();
+</script>
+</body>
+</html>
