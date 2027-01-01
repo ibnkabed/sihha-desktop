@@ -56,3 +56,4 @@ html.light .ds-ic{filter:invert(1) hue-rotate(180deg)}
 .supplements-table th:first-child{text-align:start}
 .page>main>.grid{grid-template-rows:none;grid-auto-rows:minmax(88px,150px);align-content:start}
 .week-empty{grid-column:1/-1;grid-row:1/-1;place-self:center;text-align:center}
+html{color-scheme:dark}
