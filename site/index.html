@@ -72,7 +72,7 @@ nav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-wi
 .range strong { text-align: end; } .range .bad { color: var(--red); } .range .ok { color: #3c6e2b; }
 .home { background: var(--ink); color: #fff; } .home .in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 90px); align-items: start; } .home .lead, .home li span { color: #e2c5c4; }
 .home ul { padding: 0; list-style: none; } .home li { padding: 17px 0; border-bottom: 1.5px solid #ffffff2b; } .home li:first-child { padding-top: 4px; } .home li:last-child { border: 0; } .home li b { display: block; }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); margin-top: 38px; } .get ol { margin: 14px 0 0; padding-inline-start: 22px; color: var(--soft); } .get li { padding: 4px 0; } .get .btn { margin-top: 18px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); margin-top: 38px; } .get ol { margin: 14px 0 0; padding-inline-start: 22px; color: var(--soft); } .get li { padding: 4px 0; } .get .btn { margin-top: 18px; } .get .two .btn:has(+ .btn) { margin-inline-end: 10px; } .get ol a { color: inherit; } #phone { scroll-margin-top: 24px; }
 footer { background: var(--paper); padding: 34px var(--side) 46px; color: var(--soft); font-size: 15.5px; } footer p + p { margin-top: 6px; }
 @media (max-width: 960px) { .home .in, .card { grid-template-columns: 1fr; } .card:nth-of-type(even) > div { order: 0; } .file ol { grid-template-columns: 1fr; } }
 @media (max-width: 680px) { nav a.git { display: none; } nav a.help span { display: none; } nav a.help { padding: 0 13px; } .two { grid-template-columns: 1fr; } .day .in { grid-template-columns: 1fr; } .range li { grid-template-columns: 1fr auto; } .range .r { grid-column: 1 / -1; grid-row: 2; } .shot.wide { overflow-x: auto; } .shot.wide .win { width: 860px; } .cta .btn { flex: 1 1 100%; justify-content: center; } }
@@ -105,8 +105,8 @@ footer { background: var(--paper); padding: 34px var(--side) 46px; color: var(--
         <a class="btn" href="https://github.com/ibnkabed/sihha-desktop/releases/latest/download/Sihha-Desktop.exe"><span class="en">Download for Windows</span><span class="ar">تنزيل لنظام Windows</span></a>
         <a class="btn line" href="https://github.com/ibnkabed/sihha-desktop/releases/latest/download/Sihha-Desktop-Mac.dmg"><span class="en">Download for Mac</span><span class="ar">تنزيل لنظام Mac</span></a>
       </div>
-      <p class="tiny en">Free and open source. Windows 10 or 11, or a Mac with Apple silicon.</p>
-      <p class="tiny ar">مجاني ومفتوح المصدر. يعمل على Windows 10 أو 11، وعلى أجهزة Mac بمعالجات Apple.</p>
+      <p class="tiny en">Free and open source. Windows 10 or 11, or a Mac with Apple silicon. Also for <a href="#phone">iPhone and Android</a>.</p>
+      <p class="tiny ar">مجاني ومفتوح المصدر. يعمل على Windows 10 أو 11، وعلى أجهزة Mac بمعالجات Apple. ومتوفر <a href="#phone">لأجهزة iPhone وAndroid</a>.</p>
     </div>
   </div></div>
   <canvas class="trace" aria-hidden="true"></canvas>
@@ -180,9 +180,18 @@ footer { background: var(--paper); padding: 34px var(--side) 46px; color: var(--
       <ol class="en"><li>Open it, drag Sihha to Applications, then open Sihha.</li><li>The first time, go to System Settings › Privacy &amp; Security and press Open Anyway.</li></ol>
       <ol class="ar"><li>افتحه واسحب Sihha إلى «التطبيقات»، ثم افتح Sihha.</li><li>في المرة الأولى افتح إعدادات النظام ‹ الخصوصية والأمن، واضغط «فتح على أي حال».</li></ol>
       <a class="btn" href="https://github.com/ibnkabed/sihha-desktop/releases/latest/download/Sihha-Desktop-Mac.dmg"><span class="en">Download for Mac</span><span class="ar">تنزيل لنظام Mac</span></a></div>
+    <div id="phone"><h3>Android</h3>
+      <ol class="en"><li>Download the file on the phone and open it.</li><li>The first time, allow your browser to install apps. On a HUAWEI phone you can get it from AppGallery instead.</li></ol>
+      <ol class="ar"><li>نزّل الملف من الجوال وافتحه.</li><li>في المرة الأولى اسمح للمتصفح بتثبيت التطبيقات. ولجوال HUAWEI يمكنك تنزيله من AppGallery.</li></ol>
+      <a class="btn" href="https://github.com/ibnkabed/sihha-app/releases/latest/download/Sihha.apk"><span class="en">Download for Android</span><span class="ar">تنزيل لأجهزة Android</span></a>
+      <a class="btn" href="https://appgallery.huawei.com/app/C120017933" target="_blank" rel="noopener"><span class="en">Get it on AppGallery</span><span class="ar">من متجر AppGallery</span></a></div>
+    <div><h3>iPhone</h3>
+      <ol class="en"><li>Install <a href="https://downloadal.pages.dev">Downloadal</a> on your computer. It is free.</li><li>Download the iPhone file there, connect the iPhone by cable and press Install.</li></ol>
+      <ol class="ar"><li>ثبّت <a href="https://downloadal.pages.dev">Downloadal</a> على الكمبيوتر، وهو مجاني.</li><li>نزّل ملف iPhone على الكمبيوتر، ثم وصّل الجوال بالكيبل واضغط «تثبيت».</li></ol>
+      <a class="btn" href="https://github.com/ibnkabed/sihha-app/releases/latest/download/Sihha-unsigned.ipa"><span class="en">Download for iPhone</span><span class="ar">تنزيل لأجهزة iPhone</span></a></div>
   </div>
-  <p class="tiny en" style="margin-top:32px">These messages appear because the app carries no paid signing certificate. Its source is open for anyone to read. On a phone, there is <a href="https://downloadal.pages.dev">Sihha for iPhone and Android</a>; the two do not sync.</p>
-  <p class="tiny ar" style="margin-top:32px">تظهر هذه الرسائل لأن التطبيق بلا شهادة توقيع مدفوعة، ومصدره مفتوح لمن أراد قراءته. وللجوال <a href="https://downloadal.pages.dev">«صحة» على iPhone وAndroid</a>، ولا توجد مزامنة بينهما.</p>
+  <p class="tiny en" style="margin-top:32px">These messages appear because the app carries no paid signing certificate. Its source is open for anyone to read. The computer and phone versions do not sync.</p>
+  <p class="tiny ar" style="margin-top:32px">تظهر هذه الرسائل لأن التطبيق بلا شهادة توقيع مدفوعة، ومصدره مفتوح لمن أراد قراءته. ولا توجد مزامنة بين نسختي الكمبيوتر والجوال.</p>
 </div></section>
 
 <footer><div class="in">
