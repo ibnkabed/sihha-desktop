@@ -2,9 +2,11 @@
 
 Your own health record on one big screen, for Windows and Mac: the readings Apple Health has gathered for years, beside your test results, supplements and plan.
 
+[![Sihha in one minute (watch on YouTube)](docs/demo.gif)](https://youtu.be/Nr-E68CPJaw)
+
 [![Download Sihha for Windows](https://img.shields.io/badge/Download-Windows-1E5BD8?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/ibnkabed/sihha-desktop/releases/latest/download/Sihha-Desktop.exe) [![Download Sihha for Mac](https://img.shields.io/badge/Download-Mac-111111?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/ibnkabed/sihha-desktop/releases/latest/download/Sihha-Desktop-Mac.dmg)
 
-Free and open source
+[Website](https://sihha-desktop.pages.dev) · [Watch the video on YouTube](https://youtu.be/Nr-E68CPJaw) · Free and open source
 
 ## What it does
 
@@ -15,6 +17,8 @@ Free and open source
 - **Your test results,** each judged against the range printed on its report, with what is outside it brought forward.
 - **Coming tests, supplements, protocol, profile and laboratories,** each on a page of its own, typed and changed by you.
 - **English and Arabic,** dark and light.
+
+![Sihha's window with sample figures](docs/window.png)
 
 A card shows only what your file holds: wrist temperature and breathing need a watch that measures them.
 
